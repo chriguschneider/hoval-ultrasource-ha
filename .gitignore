@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Scanner output (installation-specific)
+tools/hoval_scan_result_*.xlsx
+tools/hoval_wez1_*.xlsx
+tools/hoval_heatpump_*.xlsx
+tools/hoval_bruteforce_*.xlsx
+tools/hoval_*_partial.xlsx
+tools/scan_log.txt
+
+# HA secrets
+secrets.yaml

@@ -1,0 +1,3682 @@
+[
+  {
+    "address": 1477,
+    "name": "AF1 - Aussenfühler 1",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 1478,
+    "name": "Betriebswahl Heizung",
+    "type": "LIST",
+    "unit": "",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 1479,
+    "name": "Betriebswahl Heizung",
+    "type": "LIST",
+    "unit": "",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 1480,
+    "name": "Betriebswahl Heizung",
+    "type": "LIST",
+    "unit": "",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 1481,
+    "name": "Normal-Raumtemperatur Heizbetrieb",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 1482,
+    "name": "Spar-Raumtemperatur Heizbetrieb",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 1483,
+    "name": "Normal-Raumtemperatur Heizbetrieb",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 1484,
+    "name": "Spar-Raumtemperatur Heizbetrieb",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 1485,
+    "name": "Normal-Raumtemperatur Heizbetrieb",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 1486,
+    "name": "Spar-Raumtemperatur Heizbetrieb",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 1487,
+    "name": "Solltemperatur Handbetrieb",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 1488,
+    "name": "Solltemperatur Handbetrieb",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 1489,
+    "name": "Solltemperatur Handbetrieb",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 1490,
+    "name": "Vorlauf Soll Konstantanf. Heizen",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 1491,
+    "name": "Vorlauf Soll Konstantanf. Heizen",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 1492,
+    "name": "Vorlauf Soll Konstantanf. Heizen",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 1493,
+    "name": "Raum-Soll",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 1494,
+    "name": "Raum-Soll",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 1495,
+    "name": "Raum-Soll",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 1496,
+    "name": "Betriebswahl Warmwasser",
+    "type": "LIST",
+    "unit": "",
+    "group": "Warmwasser",
+    "function": "Warmwasser 1",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 1497,
+    "name": "Normal-Warmwassertemperatur",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Warmwasser",
+    "function": "Warmwasser 1",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 1498,
+    "name": "Spar-Warmwassertemperatur",
+    "type": "U8",
+    "unit": "°C",
+    "group": "Warmwasser",
+    "function": "Warmwasser 1",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 1499,
+    "name": "Warmwasser-Soll",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Warmwasser",
+    "function": "Warmwasser 1",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 1500,
+    "name": "Warmwasser-Ist SF",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Warmwasser",
+    "function": "Warmwasser 1",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 1501,
+    "name": "Status Heizkreisregelung",
+    "type": "U8",
+    "unit": "",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1502,
+    "name": "Status Heizkreisregelung",
+    "type": "U8",
+    "unit": "",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1503,
+    "name": "Status Heizkreisregelung",
+    "type": "U8",
+    "unit": "",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1504,
+    "name": "Status Warmwasserregelung",
+    "type": "U8",
+    "unit": "",
+    "group": "Warmwasser",
+    "function": "Warmwasser 1",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1505,
+    "name": "Wärmemenge Heizen_high",
+    "type": "U32",
+    "unit": "MWh",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 3
+  },
+  {
+    "address": 1506,
+    "name": "Wärmemenge Heizen_low",
+    "type": "U32",
+    "unit": "MWh",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 3
+  },
+  {
+    "address": 1507,
+    "name": "Betriebsstunden Wärmeerzeuger_high",
+    "type": "U32",
+    "unit": "h",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1508,
+    "name": "Betriebsstunden Wärmeerzeuger_low",
+    "type": "U32",
+    "unit": "h",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1509,
+    "name": "AF2 - Aussenfühler 2",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 1510,
+    "name": "Raum-Ist",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 1511,
+    "name": "Raum-Ist",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 1512,
+    "name": "Raum-Ist",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 1513,
+    "name": "Vorlauf-Ist",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 1514,
+    "name": "Vorlauf-Ist",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 1515,
+    "name": "Vorlauf-Ist",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 1516,
+    "name": "Betriebsstunden Wärmeerzeuger_high",
+    "type": "U32",
+    "unit": "h",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1517,
+    "name": "Betriebsstunden Wärmeerzeuger_low",
+    "type": "U32",
+    "unit": "h",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1518,
+    "name": "Schaltzyklen Wärmeerzeuger_high",
+    "type": "U32",
+    "unit": "",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1519,
+    "name": "Schaltzyklen Wärmeerzeuger_low",
+    "type": "U32",
+    "unit": "",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1520,
+    "name": "Sollwert für Heizkreisbetrieb",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 1521,
+    "name": "Sollwert für Speicherbetrieb",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 1522,
+    "name": "Leistungsbegrenzung",
+    "type": "S16",
+    "unit": "%",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 1523,
+    "name": "Emissionsmessung",
+    "type": "U8",
+    "unit": "",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1524,
+    "name": "Sollwert für Kühlbetrieb",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 1525,
+    "name": "WEZ-Temperatur",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 1526,
+    "name": "Abgastemperatur RS485",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 1527,
+    "name": "Umschalttemp. aktiv/passiv",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 1528,
+    "name": "Brennerflamme",
+    "type": "U8",
+    "unit": "",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1529,
+    "name": "Heizung Sollwert",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 1530,
+    "name": "Speicher Sollwert",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 1531,
+    "name": "WEZ Sollwert",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 1532,
+    "name": "Heizung ext. Maximalbegrenzung",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 1533,
+    "name": "Speicher ext. Maximalbegrenzung",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 1534,
+    "name": "Fehlercode vom Automaten",
+    "type": "U8",
+    "unit": "",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1535,
+    "name": "Rücklauftemperatur",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 1536,
+    "name": "WEZ-Leistung",
+    "type": "U8",
+    "unit": "%",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1537,
+    "name": "Absolute Leistung",
+    "type": "U8",
+    "unit": "%",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1538,
+    "name": "Wasserdruck in Bar",
+    "type": "S16",
+    "unit": "bar",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 1539,
+    "name": "WEZ-Status",
+    "type": "U8",
+    "unit": "",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1540,
+    "name": "Betriebsstatus",
+    "type": "U8",
+    "unit": "",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1541,
+    "name": "Brenner ID Index",
+    "type": "U8",
+    "unit": "",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1542,
+    "name": "Funktionserweiterungen",
+    "type": "U8",
+    "unit": "",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1543,
+    "name": "StatusInformation",
+    "type": "U8",
+    "unit": "",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1544,
+    "name": "Kühlung Sollwert",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 1545,
+    "name": "Relaistest aktivieren",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1546,
+    "name": "MK1 HW-Ausgang",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 1547,
+    "name": "YK1+ HW-Ausgang",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 1548,
+    "name": "YK1- HW-Ausgang",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 1549,
+    "name": "DKP HW-Ausgang",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 1550,
+    "name": "SLP HW-Ausgang",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 1551,
+    "name": "VA1 HW-Ausgang",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1552,
+    "name": "VA2 HW-Ausgang",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1553,
+    "name": "VA1-FE1 HW-Ausgang",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1554,
+    "name": "VA2-FE1 HW-Ausgang",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1555,
+    "name": "VA3-FE1 HW-Ausgang",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1556,
+    "name": "VA1-FE2 HW-Ausgang",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1557,
+    "name": "VA2-FE2 HW-Ausgang",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1558,
+    "name": "VA3-FE2 HW-Ausgang",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1559,
+    "name": "VA0-10V/PWM HW-Ausgang",
+    "type": "U8",
+    "unit": "%",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1560,
+    "name": "VA0-10V/PWM-FE1 HW-Ausgang",
+    "type": "U8",
+    "unit": "%",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1561,
+    "name": "Betriebswahl Wärmeerzeuger",
+    "type": "LIST",
+    "unit": "",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 1562,
+    "name": "Solltemperatur Handbetrieb",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 1563,
+    "name": "Emissionstest Leistungsbegrenzung",
+    "type": "U8",
+    "unit": "%",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 1564,
+    "name": "Emissionstest aktivieren",
+    "type": "U8",
+    "unit": "",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 1565,
+    "name": "Aktiver Fehler 1_appearance_time",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1566,
+    "name": "Aktiver Fehler 1_appearance_date",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1567,
+    "name": "Aktiver Fehler 1_disappear_time",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1568,
+    "name": "Aktiver Fehler 1_disappear_date",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1569,
+    "name": "Aktiver Fehler 1_source",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1570,
+    "name": "Aktiver Fehler 1_function_group",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1571,
+    "name": "Aktiver Fehler 1_function_number",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1572,
+    "name": "Aktiver Fehler 1_error_type",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1573,
+    "name": "Aktiver Fehler 1_error_code",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1574,
+    "name": "Aktiver Fehler 2_appearance_time",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1575,
+    "name": "Aktiver Fehler 2_appearance_date",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1576,
+    "name": "Aktiver Fehler 2_disappear_time",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1577,
+    "name": "Aktiver Fehler 2_disappear_date",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1578,
+    "name": "Aktiver Fehler 2_source",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1579,
+    "name": "Aktiver Fehler 2_function_group",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1580,
+    "name": "Aktiver Fehler 2_function_number",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1581,
+    "name": "Aktiver Fehler 2_error_type",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1582,
+    "name": "Aktiver Fehler 2_error_code",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1583,
+    "name": "Aktiver Fehler 3_appearance_time",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1584,
+    "name": "Aktiver Fehler 3_appearance_date",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1585,
+    "name": "Aktiver Fehler 3_disappear_time",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1586,
+    "name": "Aktiver Fehler 3_disappear_date",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1587,
+    "name": "Aktiver Fehler 3_source",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1588,
+    "name": "Aktiver Fehler 3_function_group",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1589,
+    "name": "Aktiver Fehler 3_function_number",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1590,
+    "name": "Aktiver Fehler 3_error_type",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1591,
+    "name": "Aktiver Fehler 3_error_code",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1592,
+    "name": "Aktiver Fehler 4_appearance_time",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1593,
+    "name": "Aktiver Fehler 4_appearance_date",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1594,
+    "name": "Aktiver Fehler 4_disappear_time",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1595,
+    "name": "Aktiver Fehler 4_disappear_date",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1596,
+    "name": "Aktiver Fehler 4_source",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1597,
+    "name": "Aktiver Fehler 4_function_group",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1598,
+    "name": "Aktiver Fehler 4_function_number",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1599,
+    "name": "Aktiver Fehler 4_error_type",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1600,
+    "name": "Aktiver Fehler 4_error_code",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1601,
+    "name": "Aktiver Fehler 5_appearance_time",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1602,
+    "name": "Aktiver Fehler 5_appearance_date",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1603,
+    "name": "Aktiver Fehler 5_disappear_time",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1604,
+    "name": "Aktiver Fehler 5_disappear_date",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1605,
+    "name": "Aktiver Fehler 5_source",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1606,
+    "name": "Aktiver Fehler 5_function_group",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1607,
+    "name": "Aktiver Fehler 5_function_number",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1608,
+    "name": "Aktiver Fehler 5_error_type",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 1609,
+    "name": "Aktiver Fehler 5_error_code",
+    "type": "U16",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18722,
+    "name": "Status Wärmeerzeugerregelung",
+    "type": "U8",
+    "unit": "",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18723,
+    "name": "FA-Status",
+    "type": "U8",
+    "unit": "",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18724,
+    "name": "Wärmeerzeuger-Soll",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18725,
+    "name": "Wärmeerzeuger-Ist",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 18726,
+    "name": "Modulation",
+    "type": "U8",
+    "unit": "%",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18727,
+    "name": "Betriebsstunden Wärmeerzeuger >50%_high",
+    "type": "U32",
+    "unit": "h",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18728,
+    "name": "Betriebsstunden Wärmeerzeuger >50%_low",
+    "type": "U32",
+    "unit": "h",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18729,
+    "name": "Schaltzyklen Wärmeerzeuger >50%_high",
+    "type": "U32",
+    "unit": "",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18730,
+    "name": "Schaltzyklen Wärmeerzeuger >50%_low",
+    "type": "U32",
+    "unit": "",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18731,
+    "name": "Aktuelle Leistung Heizen_high",
+    "type": "U32",
+    "unit": "kW",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 18732,
+    "name": "Aktuelle Leistung Heizen_low",
+    "type": "U32",
+    "unit": "kW",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 18733,
+    "name": "Kältemenge Kühlen_high",
+    "type": "U32",
+    "unit": "MWh",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 3
+  },
+  {
+    "address": 18734,
+    "name": "Kältemenge Kühlen_low",
+    "type": "U32",
+    "unit": "MWh",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 3
+  },
+  {
+    "address": 18735,
+    "name": "Aktuelle Leistung Kühlen_high",
+    "type": "U32",
+    "unit": "kW",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 18736,
+    "name": "Aktuelle Leistung Kühlen_low",
+    "type": "U32",
+    "unit": "kW",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 18737,
+    "name": "Betriebsmeldung",
+    "type": "U8",
+    "unit": "",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18738,
+    "name": "Wasserdruck",
+    "type": "S16",
+    "unit": "bar",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 18739,
+    "name": "Pumpe Wärmeerzeuger",
+    "type": "U8",
+    "unit": "%",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18740,
+    "name": "Drehzahl Hauptpumpe",
+    "type": "U8",
+    "unit": "%",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18741,
+    "name": "Volumenstrom",
+    "type": "U16",
+    "unit": "l/min",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 2
+  },
+  {
+    "address": 18742,
+    "name": "Rücklauftemperatur Wärmeerzeuger",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 18743,
+    "name": "Status Wärmeerzeugerregelung",
+    "type": "U8",
+    "unit": "",
+    "group": "Wärmeerz.",
+    "function": "Zusatzwärme.",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18744,
+    "name": "Wärmeerzeuger-Soll",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Wärmeerz.",
+    "function": "Zusatzwärme.",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 18745,
+    "name": "Sollwert Leistung Wärmeerzeuger",
+    "type": "U8",
+    "unit": "%",
+    "group": "Wärmeerz.",
+    "function": "Zusatzwärme.",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18746,
+    "name": "Wärmeerzeuger-Ist",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Wärmeerz.",
+    "function": "Zusatzwärme.",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 18747,
+    "name": "Betriebsstunden Wärmeerzeuger_high",
+    "type": "U32",
+    "unit": "h",
+    "group": "Wärmeerz.",
+    "function": "Zusatzwärme.",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18748,
+    "name": "Betriebsstunden Wärmeerzeuger_low",
+    "type": "U32",
+    "unit": "h",
+    "group": "Wärmeerz.",
+    "function": "Zusatzwärme.",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18749,
+    "name": "Schaltzyklen Wärmeerzeuger_high",
+    "type": "U32",
+    "unit": "",
+    "group": "Wärmeerz.",
+    "function": "Zusatzwärme.",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18750,
+    "name": "Schaltzyklen Wärmeerzeuger_low",
+    "type": "U32",
+    "unit": "",
+    "group": "Wärmeerz.",
+    "function": "Zusatzwärme.",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18751,
+    "name": "Brennerstufe",
+    "type": "U8",
+    "unit": "",
+    "group": "Wärmeerz.",
+    "function": "Zusatzwärme.",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18752,
+    "name": "Wärmemenge Heizen_high",
+    "type": "U32",
+    "unit": "MWh",
+    "group": "Wärmeerz.",
+    "function": "Zusatzwärme.",
+    "writable": "No",
+    "decimal": 3
+  },
+  {
+    "address": 18753,
+    "name": "Wärmemenge Heizen_low",
+    "type": "U32",
+    "unit": "MWh",
+    "group": "Wärmeerz.",
+    "function": "Zusatzwärme.",
+    "writable": "No",
+    "decimal": 3
+  },
+  {
+    "address": 18754,
+    "name": "Aktuelle Leistung Heizen_high",
+    "type": "U32",
+    "unit": "kW",
+    "group": "Wärmeerz.",
+    "function": "Zusatzwärme.",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 18755,
+    "name": "Aktuelle Leistung Heizen_low",
+    "type": "U32",
+    "unit": "kW",
+    "group": "Wärmeerz.",
+    "function": "Zusatzwärme.",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 18756,
+    "name": "Volumenstrom",
+    "type": "U16",
+    "unit": "l/min",
+    "group": "Wärmeerz.",
+    "function": "Zusatzwärme.",
+    "writable": "No",
+    "decimal": 2
+  },
+  {
+    "address": 18757,
+    "name": "Pumpe Wärmeerzeuger",
+    "type": "U8",
+    "unit": "%",
+    "group": "Wärmeerz.",
+    "function": "Zusatzwärme.",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18758,
+    "name": "Drehzahl Hauptpumpe",
+    "type": "U8",
+    "unit": "%",
+    "group": "Wärmeerz.",
+    "function": "Zusatzwärme.",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18759,
+    "name": "Rücklauftemperatur Wärmeerzeuger",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Wärmeerz.",
+    "function": "Zusatzwärme.",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 18760,
+    "name": "Anlage Vorlauftemperatur Heizen",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Wärmemanager",
+    "function": "Wärmemanager",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 18761,
+    "name": "Anlagetemp.Soll Heizen aktuell",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Wärmemanager",
+    "function": "Wärmemanager",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 18762,
+    "name": "Anlagetemp.Soll WW aktuell",
+    "type": "S8",
+    "unit": "°C",
+    "group": "Wärmemanager",
+    "function": "Wärmemanager",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18763,
+    "name": "Anlagetemp.Soll Kühlen aktuell",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Wärmemanager",
+    "function": "Wärmemanager",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18764,
+    "name": "Anlageleistu.Soll Heizen aktuell",
+    "type": "S16",
+    "unit": "%",
+    "group": "Wärmemanager",
+    "function": "Wärmemanager",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 18765,
+    "name": "Anlageleistu.Soll WW aktuell",
+    "type": "S16",
+    "unit": "%",
+    "group": "Wärmemanager",
+    "function": "Wärmemanager",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 18766,
+    "name": "Anlageleistu.Soll Kühlen aktuell",
+    "type": "S16",
+    "unit": "%",
+    "group": "Wärmemanager",
+    "function": "Wärmemanager",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 18767,
+    "name": "Sollwert Leistung Wärmeerzeuger",
+    "type": "S16",
+    "unit": "%",
+    "group": "Kaskadenm.",
+    "function": "Kaskadenm. 1",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 18768,
+    "name": "0 - 100% aktuelle Anf. an WE",
+    "type": "U8",
+    "unit": "%",
+    "group": "Kaskadenm.",
+    "function": "Kaskadenm. 1",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18769,
+    "name": "Sollwert Leistung Wärmeerzeuger",
+    "type": "S16",
+    "unit": "%",
+    "group": "Kaskadenm.",
+    "function": "Kaskadenm. 2",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 18770,
+    "name": "0 - 100% aktuelle Anf. an WE",
+    "type": "U8",
+    "unit": "%",
+    "group": "Kaskadenm.",
+    "function": "Kaskadenm. 2",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18771,
+    "name": "Sollwert Leistung Wärmeerzeuger",
+    "type": "S16",
+    "unit": "%",
+    "group": "Kaskadenm.",
+    "function": "Kaskadenm. 3",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 18772,
+    "name": "0 - 100% aktuelle Anf. an WE",
+    "type": "U8",
+    "unit": "%",
+    "group": "Kaskadenm.",
+    "function": "Kaskadenm. 3",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18773,
+    "name": "Sollwert Leistung Wärmeerzeuger",
+    "type": "S16",
+    "unit": "%",
+    "group": "Kaskadenm.",
+    "function": "Kaskadenm. 4",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 18774,
+    "name": "0 - 100% aktuelle Anf. an WE",
+    "type": "U8",
+    "unit": "%",
+    "group": "Kaskadenm.",
+    "function": "Kaskadenm. 4",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18775,
+    "name": "Sollwert Leistung Wärmeerzeuger",
+    "type": "S16",
+    "unit": "%",
+    "group": "Kaskadenm.",
+    "function": "Kaskadenm. 5",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 18776,
+    "name": "0 - 100% aktuelle Anf. an WE",
+    "type": "U8",
+    "unit": "%",
+    "group": "Kaskadenm.",
+    "function": "Kaskadenm. 5",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18777,
+    "name": "Sollwert Leistung Wärmeerzeuger",
+    "type": "S16",
+    "unit": "%",
+    "group": "Kaskadenm.",
+    "function": "Kaskadenm. 6",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 18778,
+    "name": "0 - 100% aktuelle Anf. an WE",
+    "type": "U8",
+    "unit": "%",
+    "group": "Kaskadenm.",
+    "function": "Kaskadenm. 6",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18779,
+    "name": "Sollwert Leistung Wärmeerzeuger",
+    "type": "S16",
+    "unit": "%",
+    "group": "Kaskadenm.",
+    "function": "Kaskadenm. 7",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 18780,
+    "name": "0 - 100% aktuelle Anf. an WE",
+    "type": "U8",
+    "unit": "%",
+    "group": "Kaskadenm.",
+    "function": "Kaskadenm. 7",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 18781,
+    "name": "Sollwert Leistung Wärmeerzeuger",
+    "type": "S16",
+    "unit": "%",
+    "group": "Kaskadenm.",
+    "function": "Kaskadenm. 8",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 18782,
+    "name": "0 - 100% aktuelle Anf. an WE",
+    "type": "U8",
+    "unit": "%",
+    "group": "Kaskadenm.",
+    "function": "Kaskadenm. 8",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 19049,
+    "name": "Info 1",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 19050,
+    "name": "Info 2",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 19051,
+    "name": "Info 3",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 19052,
+    "name": "Info 4",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 19053,
+    "name": "Info 5",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 19482,
+    "name": "Vorlauf Soll Konstantanf. Kühlen",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 19483,
+    "name": "Handbetrieb Leistung Sollwert",
+    "type": "U8",
+    "unit": "%",
+    "group": "Wärmeerz.",
+    "function": "Zusatzwärme.",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 19484,
+    "name": "Handbetrieb Leistung Sollwert",
+    "type": "U8",
+    "unit": "%",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 19485,
+    "name": "Betriebswahl Wärmeerzeuger",
+    "type": "LIST",
+    "unit": "",
+    "group": "Wärmeerz.",
+    "function": "Zusatzwärme.",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 19486,
+    "name": "Solltemperatur Handbetrieb",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Wärmeerz.",
+    "function": "Zusatzwärme.",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 19562,
+    "name": "Vorlauf-Soll",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 19563,
+    "name": "Vorlauf-Soll",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 19564,
+    "name": "Vorlauf-Soll",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 19610,
+    "name": "Rücklauf-Ist",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 19611,
+    "name": "Rücklauf-Ist",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 19612,
+    "name": "Rücklauf-Ist",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 19658,
+    "name": "Mischer",
+    "type": "S8",
+    "unit": "%",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 19659,
+    "name": "Mischer",
+    "type": "S8",
+    "unit": "%",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 19660,
+    "name": "Mischer",
+    "type": "S8",
+    "unit": "%",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 19706,
+    "name": "Pumpe",
+    "type": "U8",
+    "unit": "",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 19707,
+    "name": "Pumpe",
+    "type": "U8",
+    "unit": "",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 19708,
+    "name": "Pumpe",
+    "type": "U8",
+    "unit": "",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 19754,
+    "name": "SLP Warmwasser-Ladepumpe",
+    "type": "U8",
+    "unit": "",
+    "group": "Warmwasser ",
+    "function": "Warmwasser 1",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 19755,
+    "name": "Zirkulationskreistemperatur",
+    "type": "U16",
+    "unit": "°C",
+    "group": "Warmwasser ",
+    "function": "Warmwasser 1",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 19756,
+    "name": "Warmwasser-Zirkulationspumpe",
+    "type": "U8",
+    "unit": "",
+    "group": "Warmwasser ",
+    "function": "Warmwasser 1",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 19804,
+    "name": "FAV Vorlauf-Solltemp.",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 19820,
+    "name": "FAV Vorlauf-Ist Temp.",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 19836,
+    "name": "AVP Pumpe",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 19852,
+    "name": "YAV Mischer",
+    "type": "S8",
+    "unit": "%",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 19868,
+    "name": "Anlage Vorlauftemperatur WW",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Wärmemanager",
+    "function": "Wärmemanager",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 19869,
+    "name": "Anlage Vorlauftemp. Kühlen",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Wärmemanager",
+    "function": "Wärmemanager",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 19870,
+    "name": "Status Kühlventil aktiv UKA",
+    "type": "U8",
+    "unit": "",
+    "group": "Wärmemanager",
+    "function": "Wärmemanager",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 19871,
+    "name": "Status Kühlventil Allg. UHKA",
+    "type": "U8",
+    "unit": "",
+    "group": "Wärmemanager",
+    "function": "Wärmemanager",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 19872,
+    "name": "Führungs-WEZ",
+    "type": "U8",
+    "unit": "",
+    "group": "Kaskadenm.",
+    "function": "Kaskadenm. 1",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 19873,
+    "name": "Sequenzwechsel (Zeit)",
+    "type": "U8",
+    "unit": "",
+    "group": "Kaskadenm.",
+    "function": "Kaskadenm. 1",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 23739,
+    "name": "Temperatur Überhöhung/Abschlag WEZ",
+    "type": "S16",
+    "unit": "K",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 23740,
+    "name": "Temperatur Überhöhung/Abschlag WEZ",
+    "type": "S16",
+    "unit": "K",
+    "group": "Wärmeerz.",
+    "function": "Zusatzwärme.",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 23755,
+    "name": "Vorlauf Soll Konstantanf. Kühlen",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 23756,
+    "name": "Vorlauf Soll Konstantanf. Kühlen",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 25515,
+    "name": "Info 1 0-10V",
+    "type": "S16",
+    "unit": " ",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 25516,
+    "name": "Info 2 0-10V",
+    "type": "S16",
+    "unit": " ",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 25517,
+    "name": "Info 3 0-10V",
+    "type": "S16",
+    "unit": " ",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 25611,
+    "name": "Aktuelle elektr. Leistungsaufnahme WEZ",
+    "type": "S16",
+    "unit": "kW",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 2
+  },
+  {
+    "address": 25612,
+    "name": "Aktuelle therm. Leistungsaufnahme WEZ",
+    "type": "S16",
+    "unit": "kW",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 25613,
+    "name": "Elektrische Gesamtenergie WEZ MWh_high",
+    "type": "U32",
+    "unit": "MWh",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 3
+  },
+  {
+    "address": 25614,
+    "name": "Elektrische Gesamtenergie WEZ MWh_low",
+    "type": "U32",
+    "unit": "MWh",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 3
+  },
+  {
+    "address": 27467,
+    "name": "JAZ Jahresarbeitszahl WEZ",
+    "type": "U8",
+    "unit": "",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 27483,
+    "name": "Warmwasser-Ist SF2",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Warmwasser",
+    "function": "Warmwasser 1",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 27484,
+    "name": "Wärmemenge Heizen_high",
+    "type": "U32",
+    "unit": "MWh",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 3
+  },
+  {
+    "address": 27485,
+    "name": "Wärmemenge Heizen_low",
+    "type": "U32",
+    "unit": "MWh",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 3
+  },
+  {
+    "address": 27486,
+    "name": "Wärmemenge Kühlen_high",
+    "type": "U32",
+    "unit": "MWh",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 3
+  },
+  {
+    "address": 27487,
+    "name": "Wärmemenge Kühlen_low",
+    "type": "U32",
+    "unit": "MWh",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 3
+  },
+  {
+    "address": 27488,
+    "name": "Wärmemenge WW_high",
+    "type": "U32",
+    "unit": "MWh",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 3
+  },
+  {
+    "address": 27489,
+    "name": "Wärmemenge WW_low",
+    "type": "U32",
+    "unit": "MWh",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 3
+  },
+  {
+    "address": 27490,
+    "name": "Coefficient of Performance",
+    "type": "U8",
+    "unit": "",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 27491,
+    "name": "Sondenvorlauf-/Ansaugtemp.",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 27492,
+    "name": "Sondenrücklauf-/Verdampferoberfl.temp.",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Automat",
+    "function": "FA Allgemein",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 27493,
+    "name": "WPF Wärmepumpenpufferfühler_high",
+    "type": "S32",
+    "unit": "°C",
+    "group": "Automat",
+    "function": "WFA200",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 27494,
+    "name": "WPF Wärmepumpenpufferfühler_low",
+    "type": "S32",
+    "unit": "°C",
+    "group": "Automat",
+    "function": "WFA200",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 27495,
+    "name": "Drehzahl CP_high",
+    "type": "S32",
+    "unit": "%",
+    "group": "Automat",
+    "function": "WFA200",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 27496,
+    "name": "Drehzahl CP_low",
+    "type": "S32",
+    "unit": "%",
+    "group": "Automat",
+    "function": "WFA200",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 27497,
+    "name": "Drehzahl WQP_high",
+    "type": "S32",
+    "unit": "%",
+    "group": "Automat",
+    "function": "WFA200",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 27498,
+    "name": "Drehzahl WQP_low",
+    "type": "S32",
+    "unit": "%",
+    "group": "Automat",
+    "function": "WFA200",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 27499,
+    "name": "GWP_high",
+    "type": "S32",
+    "unit": " ",
+    "group": "Automat",
+    "function": "WFA200",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 27500,
+    "name": "GWP_low",
+    "type": "S32",
+    "unit": " ",
+    "group": "Automat",
+    "function": "WFA200",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 27501,
+    "name": "0-10V/PWM Ausgang Y1_high",
+    "type": "S32",
+    "unit": "%",
+    "group": "Automat",
+    "function": "ECR461",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 27502,
+    "name": "0-10V/PWM Ausgang Y1_low",
+    "type": "S32",
+    "unit": "%",
+    "group": "Automat",
+    "function": "ECR461",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 27503,
+    "name": "0-10V/PWM Ausgang Y2_high",
+    "type": "S32",
+    "unit": "%",
+    "group": "Automat",
+    "function": "ECR461",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 27504,
+    "name": "0-10V/PWM Ausgang Y2_low",
+    "type": "S32",
+    "unit": "%",
+    "group": "Automat",
+    "function": "ECR461",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 27505,
+    "name": "Relaisausgang R9_high",
+    "type": "S32",
+    "unit": "",
+    "group": "Automat",
+    "function": "ECR461",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 27506,
+    "name": "Relaisausgang R9_low",
+    "type": "S32",
+    "unit": "",
+    "group": "Automat",
+    "function": "ECR461",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 27507,
+    "name": "Relaisausgang R152_high",
+    "type": "S32",
+    "unit": "",
+    "group": "Automat",
+    "function": "ECR461",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 27508,
+    "name": "Relaisausgang R152_low",
+    "type": "S32",
+    "unit": "",
+    "group": "Automat",
+    "function": "ECR461",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 27509,
+    "name": "Smart-Grid (Offset) WW-Sollwert",
+    "type": "S16",
+    "unit": "K",
+    "group": "Warmwasser",
+    "function": "Warmwasser 1",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 27510,
+    "name": "Regelstrategie",
+    "type": "U8",
+    "unit": "",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 27511,
+    "name": "Regelstrategie",
+    "type": "U8",
+    "unit": "",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 27512,
+    "name": "Regelstrategie",
+    "type": "U8",
+    "unit": "",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 27513,
+    "name": "Auslegep. Aussentemp. Kühlkennlinie",
+    "type": "S8",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 27514,
+    "name": "Auslegep. Aussentemp. Kühlkennlinie",
+    "type": "S8",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 27515,
+    "name": "Auslegep. Aussentemp. Kühlkennlinie",
+    "type": "S8",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 27516,
+    "name": "Auslegep. VL-Temp. Kühlkennlinie",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 27517,
+    "name": "Auslegep. VL-Temp. Kühlkennlinie",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 27518,
+    "name": "Auslegep. VL-Temp. Kühlkennlinie",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 27519,
+    "name": "Fussp. VL-Temp. Kühlkennlinie",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 27520,
+    "name": "Fussp. VL-Temp. Kühlkennlinie",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 27521,
+    "name": "Fussp. VL-Temp. Kühlkennlinie",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 27522,
+    "name": "Einstatzpunkt Sommerkompensation",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 27523,
+    "name": "Einstatzpunkt Sommerkompensation",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 27524,
+    "name": "Einstatzpunkt Sommerkompensation",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 27525,
+    "name": "Solltemperatur Handbetrieb",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 27526,
+    "name": "Solltemperatur Handbetrieb",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 27527,
+    "name": "Solltemperatur Handbetrieb",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 27528,
+    "name": "SmartGrid Offset Raum-Sollw. Heizen",
+    "type": "S16",
+    "unit": "K",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 27529,
+    "name": "SmartGrid Offset Raum-Sollw. Heizen",
+    "type": "S16",
+    "unit": "K",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 27530,
+    "name": "SmartGrid Offset Raum-Sollw. Heizen",
+    "type": "S16",
+    "unit": "K",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 27531,
+    "name": "SmartGrid Offset Raum-Sollw. Kühlen",
+    "type": "S16",
+    "unit": "K",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 27532,
+    "name": "SmartGrid Offset Raum-Sollw. Kühlen",
+    "type": "S16",
+    "unit": "K",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 27533,
+    "name": "SmartGrid Offset Raum-Sollw. Kühlen",
+    "type": "S16",
+    "unit": "K",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 27534,
+    "name": "Sammelstörung Störmeldeausgang",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 27535,
+    "name": "Aktuelle Sonneneinstrahlung",
+    "type": "S16",
+    "unit": "W/m2",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 27536,
+    "name": "Verfügbare el. Leistung gedämpft",
+    "type": "S16",
+    "unit": "kW",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "Yes",
+    "decimal": 2
+  },
+  {
+    "address": 27537,
+    "name": "Status Smart Grid",
+    "type": "U8",
+    "unit": " ",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 27538,
+    "name": "Status Sollwert Erhöhung/Reduktion",
+    "type": "U8",
+    "unit": " ",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 27539,
+    "name": "Quelle Verf. el. Leistung",
+    "type": "LIST",
+    "unit": " ",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 27540,
+    "name": "Quelle Verf. el. Leistu. gedämpft",
+    "type": "LIST",
+    "unit": " ",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 27541,
+    "name": "Zeitfilter Leistung gedämpft",
+    "type": "U16",
+    "unit": "min",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 27542,
+    "name": "SG Mindestleistung",
+    "type": "U16",
+    "unit": "kW",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "Yes",
+    "decimal": 2
+  },
+  {
+    "address": 27543,
+    "name": "Offset Verfügbare el. Leistung ",
+    "type": "U16",
+    "unit": "kW",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "Yes",
+    "decimal": 2
+  },
+  {
+    "address": 27544,
+    "name": "Offset Verfügbare el. Leistung gedämpft",
+    "type": "U16",
+    "unit": "kW",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "Yes",
+    "decimal": 2
+  },
+  {
+    "address": 27545,
+    "name": "Smart Grid über Systembus",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 27546,
+    "name": "Auslöser Smart Grid Funktion",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 27547,
+    "name": "SG Hysterese Mindestleistung",
+    "type": "S16",
+    "unit": "kW",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "Yes",
+    "decimal": 2
+  },
+  {
+    "address": 27548,
+    "name": "Führungs-WEZ ",
+    "type": "U8",
+    "unit": " ",
+    "group": "Kaskadenm.",
+    "function": "Kaskadenm. 1",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 27549,
+    "name": "Aussentemperatur Freigabe WEZ",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 27550,
+    "name": "Max. Leistung Heiz-Betrieb",
+    "type": "U8",
+    "unit": "%",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 27551,
+    "name": "Max. Leistung WW-Betrieb",
+    "type": "U8",
+    "unit": "%",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 27552,
+    "name": "Max. Leistung Kühl-Betrieb",
+    "type": "U8",
+    "unit": "%",
+    "group": "Wärmeerz.",
+    "function": "Wärmeerz.",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 29435,
+    "name": "Vorlaufminimaltemp. Kühlen",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 29436,
+    "name": "Vorlaufminimaltemp. Kühlen",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 29437,
+    "name": "Vorlaufminimaltemp. Kühlen",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 30572,
+    "name": "Verfügbare el. Leistung",
+    "type": "S16",
+    "unit": "kW",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "Yes",
+    "decimal": 2
+  },
+  {
+    "address": 30580,
+    "name": "SG Schwelle Abnahmezwang",
+    "type": "S16",
+    "unit": "kW",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "Yes",
+    "decimal": 2
+  },
+  {
+    "address": 30581,
+    "name": "SG Hysterese Abnahmezwang",
+    "type": "S16",
+    "unit": "kW",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "Yes",
+    "decimal": 2
+  },
+  {
+    "address": 30582,
+    "name": "SG Schwelle Vorzugsbetrieb",
+    "type": "S16",
+    "unit": "kW",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "Yes",
+    "decimal": 2
+  },
+  {
+    "address": 30583,
+    "name": "SG Hysterese Vorzugsbetrieb",
+    "type": "S16",
+    "unit": "kW",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "Yes",
+    "decimal": 2
+  },
+  {
+    "address": 30612,
+    "name": "Auslegep. AT-temp. Heizkennlinie",
+    "type": "S8",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 30613,
+    "name": "Auslegep. AT-temp. Heizkennlinie",
+    "type": "S8",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 30614,
+    "name": "Auslegep. AT-temp. Heizkennlinie",
+    "type": "S8",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "Yes",
+    "decimal": 0
+  },
+  {
+    "address": 30615,
+    "name": "Auslegepunkt VL-Temp. Heizkennlinie",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 30616,
+    "name": "Auslegepunkt VL-Temp. Heizkennlinie",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 30617,
+    "name": "Auslegepunkt VL-Temp. Heizkennlinie",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 30618,
+    "name": "Fussp. VL-Temp. Heizkennlinie",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 30619,
+    "name": "Fussp. VL-Temp. Heizkennlinie",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 30620,
+    "name": "Fussp. VL-Temp. Heizkennlinie",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 30684,
+    "name": "WEZ Überhöhung/Abschlag VL-Sollwert",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 30685,
+    "name": "WEZ Überhöhung/Abschlag VL-Sollwert",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 30686,
+    "name": "WEZ Überhöhung/Abschlag VL-Sollwert",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 30687,
+    "name": "Vorlauf Minimaltemp.",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 30688,
+    "name": "Vorlauf Minimaltemp.",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 30689,
+    "name": "Vorlauf Minimaltemp.",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 30690,
+    "name": "Vorlauf Maximaltemp.",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 1",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 30691,
+    "name": "Vorlauf Maximaltemp.",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 2",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 30692,
+    "name": "Vorlauf Maximaltemp.",
+    "type": "S16",
+    "unit": "°C",
+    "group": "Heizkreis",
+    "function": "Heizkreis 3",
+    "writable": "Yes",
+    "decimal": 1
+  },
+  {
+    "address": 31651,
+    "name": "Primärvorlauftemperatur 1 high",
+    "type": "S32",
+    "unit": "°C",
+    "group": "Automat",
+    "function": "ECR461",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 31652,
+    "name": "Primärvorlauftemperatur 1 low",
+    "type": "S32",
+    "unit": "°C",
+    "group": "Automat",
+    "function": "ECR461",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 31653,
+    "name": "Primärrücklauftemperatur 1 high",
+    "type": "S32",
+    "unit": "°C",
+    "group": "Automat",
+    "function": "ECR461",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 31654,
+    "name": "Primärrücklauftemperatur 1 low",
+    "type": "S32",
+    "unit": "°C",
+    "group": "Automat",
+    "function": "ECR461",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 31655,
+    "name": "Grundwassertemperatur high",
+    "type": "S32",
+    "unit": "°C",
+    "group": "Automat",
+    "function": "ECR461",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 31656,
+    "name": "Grundwassertemperatur low",
+    "type": "S32",
+    "unit": "°C",
+    "group": "Automat",
+    "function": "ECR461",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 31657,
+    "name": "Betriebsst. Zusatzhzg. high",
+    "type": "S32",
+    "unit": "h",
+    "group": "Automat",
+    "function": "ECR461",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 31658,
+    "name": "Betriebsst. Zusatzhzg. low",
+    "type": "S32",
+    "unit": "h",
+    "group": "Automat",
+    "function": "ECR461",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 31659,
+    "name": "Einschaltungen Zusatzhzg. high",
+    "type": "S32",
+    "unit": "",
+    "group": "Automat",
+    "function": "ECR461",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 31660,
+    "name": "Einschaltungen Zusatzhzg. low",
+    "type": "S32",
+    "unit": "",
+    "group": "Automat",
+    "function": "ECR461",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 31661,
+    "name": "Betriebsst. Heizung high",
+    "type": "S32",
+    "unit": "h",
+    "group": "Automat",
+    "function": "ECR461",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 31662,
+    "name": "Betriebsst. Heizung low",
+    "type": "S32",
+    "unit": "h",
+    "group": "Automat",
+    "function": "ECR461",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 31663,
+    "name": "Betriebsst. WW high",
+    "type": "S32",
+    "unit": "h",
+    "group": "Automat",
+    "function": "ECR461",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 31664,
+    "name": "Betriebsst. WW low",
+    "type": "S32",
+    "unit": "h",
+    "group": "Automat",
+    "function": "ECR461",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 31665,
+    "name": "Betriebsst. Aktivkühlen high",
+    "type": "S32",
+    "unit": "h",
+    "group": "Automat",
+    "function": "ECR461",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 31666,
+    "name": "Betriebsst. Aktivkühlen low",
+    "type": "S32",
+    "unit": "h",
+    "group": "Automat",
+    "function": "ECR461",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 31667,
+    "name": "COP aktuell high",
+    "type": "S32",
+    "unit": "",
+    "group": "Automat",
+    "function": "ECR461",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 31668,
+    "name": "COP aktuell high",
+    "type": "S32",
+    "unit": "",
+    "group": "Automat",
+    "function": "ECR461",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 31705,
+    "name": "WPF Wärmepumpenpufferfühler_high",
+    "type": "S32",
+    "unit": "°C",
+    "group": "Automat",
+    "function": "WFA200",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 31706,
+    "name": "WPF Wärmepumpenpufferfühler_low",
+    "type": "S32",
+    "unit": "°C",
+    "group": "Automat",
+    "function": "WFA200",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 31707,
+    "name": "Volumenstrom gemittelt high",
+    "type": "S32",
+    "unit": "L/min",
+    "group": "Automat",
+    "function": "WFA200",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 31708,
+    "name": "Volumenstrom gemittelt low",
+    "type": "S32",
+    "unit": "L/min",
+    "group": "Automat",
+    "function": "WFA200",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 31709,
+    "name": "Drehzahl GWP high",
+    "type": "S32",
+    "unit": "%",
+    "group": "Automat",
+    "function": "WFA200",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 31710,
+    "name": "Drehzahl GWP low",
+    "type": "S32",
+    "unit": "%",
+    "group": "Automat",
+    "function": "WFA200",
+    "writable": "No",
+    "decimal": 0
+  },
+  {
+    "address": 31711,
+    "name": "Laufzeit Heizbetrieb high",
+    "type": "S32",
+    "unit": "h",
+    "group": "Automat",
+    "function": "WFA200",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 31712,
+    "name": "Laufzeit Heizbetrieb low",
+    "type": "S32",
+    "unit": "h",
+    "group": "Automat",
+    "function": "WFA200",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 31713,
+    "name": "Laufzeit Kühlbetrieb high",
+    "type": "S32",
+    "unit": "h",
+    "group": "Automat",
+    "function": "WFA200",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 31714,
+    "name": "Laufzeit Kühlbetrieb low",
+    "type": "S32",
+    "unit": "h",
+    "group": "Automat",
+    "function": "WFA200",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 31715,
+    "name": "Laufzeit Warmwasserbetrieb high",
+    "type": "S32",
+    "unit": "h",
+    "group": "Automat",
+    "function": "WFA200",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 31716,
+    "name": "Laufzeit Warmwasserbetrieb low",
+    "type": "S32",
+    "unit": "h",
+    "group": "Automat",
+    "function": "WFA200",
+    "writable": "No",
+    "decimal": 1
+  },
+  {
+    "address": 31741,
+    "name": "Status Smart Grid",
+    "type": "U8",
+    "unit": "",
+    "group": "Allgemein",
+    "function": "Allgemein",
+    "writable": "No",
+    "decimal": 0
+  }
+]
