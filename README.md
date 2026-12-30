@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/chriguschneider/hoval-ultrasource-ha/master/docs/images/icon.svg" alt="Hoval UltraSource icon: heat from the ground into the house" width="120" />
+
 # Hoval UltraSource — Home Assistant integration
 
 A drop-in [Home Assistant](https://www.home-assistant.io/) Modbus configuration
