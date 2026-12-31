@@ -1,0 +1,89 @@
+# Optional: an independent COP from water flow and your own electricity meters.
+#
+# Hoval's own COP is too high at part load (it reads 9 to 11 at about 2 kW),
+# because the thermal power has whole-kW steps and only the compressor side is
+# counted. Here the heat is flow x temperature difference x 4.16 kJ/(L K).
+#
+# Needs two power sensors in W. Replace the names with yours:
+#   sensor.heat_pump_meter_power      circuit of the heat pump
+#   sensor.heating_pumps_meter_power  circuit of the pumps and the controller
+#
+# The Hoval temperatures have 0.5 K steps and the difference is only 1 to 1.5 K
+# at part load, so a single value can be 30 % off. Read hourly or daily means.
+
+template:
+  - sensor:
+      - name: "Heating Heat Pump Thermal Power Metered"
+        unique_id: heating_heat_pump_thermal_power_metered
+        unit_of_measurement: "W"
+        device_class: power
+        state_class: measurement
+        icon: mdi:fire
+        availability: >-
+          {{ has_value('sensor.heating_heat_pump_flow_rate')
+             and has_value('sensor.heating_heat_pump_supply_temperature')
+             and has_value('sensor.heating_heat_pump_return_temperature')
+             and has_value('sensor.heat_pump_meter_power') }}
+        state: >-
+          {% set f = states('sensor.heating_heat_pump_flow_rate') | float(0) %}
+          {% set dt = states('sensor.heating_heat_pump_supply_temperature') | float(0)
+                    - states('sensor.heating_heat_pump_return_temperature') | float(0) %}
+          {% set p = states('sensor.heat_pump_meter_power') | float(0) %}
+          {% if f > 5 and p > 150 and dt > 0 %}
+            {{ (f / 60 * 4160 * dt) | round(0) }}
+          {% else %}
+            0
+          {% endif %}
+
+      - name: "Heating Heat Pump System Electrical Power"
+        unique_id: heating_heat_pump_system_electrical_power
+        unit_of_measurement: "W"
+        device_class: power
+        state_class: measurement
+        icon: mdi:flash
+        availability: >-
+          {{ has_value('sensor.heat_pump_meter_power')
+             and has_value('sensor.heating_pumps_meter_power') }}
+        state: >-
+          {{ (states('sensor.heat_pump_meter_power') | float(0)
+              + states('sensor.heating_pumps_meter_power') | float(0)) | round(1) }}
+
+      # A value above the Carnot limit comes from a start or stop, not from the
+      # machine, and is dropped.
+      - name: "Heating Heat Pump COP Metered"
+        unique_id: heating_heat_pump_cop_metered
+        state_class: measurement
+        icon: mdi:heat-pump
+        availability: >-
+          {% set th = states('sensor.heating_heat_pump_thermal_power_metered') | float(0) %}
+          {% set p = states('sensor.heat_pump_meter_power') | float(0) %}
+          {{ th > 0 and p > 150
+             and th / p <= states('sensor.heating_heat_pump_cop_carnot') | float(0) }}
+        state: >-
+          {{ (states('sensor.heating_heat_pump_thermal_power_metered') | float(0)
+              / states('sensor.heat_pump_meter_power') | float(1)) | round(2) }}
+
+      - name: "Heating Heat Pump COP System"
+        unique_id: heating_heat_pump_cop_system
+        state_class: measurement
+        icon: mdi:home-lightning-bolt
+        availability: >-
+          {{ has_value('sensor.heating_heat_pump_cop_metered')
+             and states('sensor.heating_heat_pump_system_electrical_power') | float(0) > 150 }}
+        state: >-
+          {{ (states('sensor.heating_heat_pump_thermal_power_metered') | float(0)
+              / states('sensor.heating_heat_pump_system_electrical_power') | float(1)) | round(2) }}
+
+      # Physical limit, with 2 K at each heat exchanger. A real machine reaches
+      # about half of it.
+      - name: "Heating Heat Pump COP Carnot"
+        unique_id: heating_heat_pump_cop_carnot
+        state_class: measurement
+        icon: mdi:thermometer-lines
+        availability: >-
+          {{ states('sensor.heating_heat_pump_thermal_power_metered') | float(0) > 0
+             and has_value('sensor.heating_geothermal_probe_return_temperature') }}
+        state: >-
+          {% set tc = states('sensor.heating_heat_pump_supply_temperature') | float(0) + 2 + 273.15 %}
+          {% set te = states('sensor.heating_geothermal_probe_return_temperature') | float(0) - 2 + 273.15 %}
+          {{ (tc / ([tc - te, 1] | max)) | round(2) }}

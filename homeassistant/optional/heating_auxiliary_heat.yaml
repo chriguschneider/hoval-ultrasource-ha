@@ -1,0 +1,110 @@
+# Optional: write the registers of Hoval's "Zusatzwärme" (auxiliary heat).
+#
+# DOES NOT switch the heating element of the reference plant. In the test of
+# 7 July 2026 (mode heating, 60 °C, 100 %) the controller accepted the values and
+# the element stayed off. Useful only if your element is configured as
+# "Zusatzwärme" and answers. See docs/open-points.md.
+#
+# Watch the house meter when you try it: an element draws several kW and makes
+# 1 kWh of heat from 1 kWh of electricity. Safe state: mode "Off".
+
+input_select:
+
+  heating_booster_mode:
+    name: "Heating Booster Mode"
+    icon: mdi:lightning-bolt
+    options:
+      - "Off"
+      - "Auto"
+      - "Heating"
+
+input_number:
+
+  heating_booster_manual_power:
+    name: "Heating Booster Manual Power"
+    icon: mdi:lightning-bolt
+    min: 0
+    max: 100
+    step: 5
+    unit_of_measurement: "%"
+    mode: slider
+
+  heating_booster_manual_setpoint:
+    name: "Heating Booster Manual Setpoint"
+    icon: mdi:thermometer-high
+    min: 25
+    max: 65
+    step: 1
+    unit_of_measurement: "°C"
+    mode: slider
+
+  heating_booster_temperature_offset:
+    name: "Heating Booster Temperature Offset"
+    icon: mdi:plus-minus-variant
+    min: 0
+    max: 20
+    step: 0.5
+    unit_of_measurement: "K"
+    mode: slider
+
+automation:
+
+  - alias: "Heating Booster Mode Write"
+    id: heating_booster_mode_write
+    description: "Writes the booster operating mode to address 19485"
+    trigger:
+      - platform: state
+        entity_id: input_select.heating_booster_mode
+    action:
+      - action: modbus.write_register
+        data:
+          hub: "Hoval Gateway"
+          address: 19485
+          slave: 1
+          value: >
+            {% set m = {'Off': 0, 'Auto': 1, 'Heating': 4} %}
+            {{ m[trigger.to_state.state] }}
+
+  - alias: "Heating Booster Manual Power Write"
+    id: heating_booster_manual_power_write
+    description: "Writes the booster manual power to address 19483"
+    trigger:
+      - platform: state
+        entity_id: input_number.heating_booster_manual_power
+    action:
+      - action: modbus.write_register
+        data:
+          hub: "Hoval Gateway"
+          address: 19483
+          slave: 1
+          value: "{{ trigger.to_state.state | int }}"
+
+  - alias: "Heating Booster Manual Setpoint Write"
+    id: heating_booster_manual_setpoint_write
+    description: "Writes the booster manual setpoint to address 19486 (scaled *10)"
+    trigger:
+      - platform: state
+        entity_id: input_number.heating_booster_manual_setpoint
+    action:
+      - action: modbus.write_register
+        data:
+          hub: "Hoval Gateway"
+          address: 19486
+          slave: 1
+          value: "{{ (trigger.to_state.state | float * 10) | int }}"
+
+  - alias: "Heating Booster Temperature Offset Write"
+    id: heating_booster_temperature_offset_write
+    description: "Writes the booster temperature offset to address 23740 (scaled *10, signed)"
+    trigger:
+      - platform: state
+        entity_id: input_number.heating_booster_temperature_offset
+    action:
+      - action: modbus.write_register
+        data:
+          hub: "Hoval Gateway"
+          address: 23740
+          slave: 1
+          value: >
+            {% set v = (trigger.to_state.state | float * 10) | int %}
+            {{ v if v >= 0 else v + 65536 }}

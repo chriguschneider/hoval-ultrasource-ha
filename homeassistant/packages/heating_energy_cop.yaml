@@ -1,0 +1,93 @@
+# Electricity for space heating, and a COP each for heating and hot water.
+#
+# Counterpart to heating_hot_water_energy.yaml: integrates the electrical power
+# while the heat pump status is 1 (heating). The COP is delivered heat divided by
+# electricity since the package was installed. It appears once 0.5 kWh were used,
+# for heating therefore only after the first heating days.
+#
+# Both COPs count the compressor side only. For a COP with all pumps see
+# optional/heating_cop_check.yaml.
+
+template:
+  - sensor:
+      - name: "Heating Space Heating Electrical Power"
+        unique_id: heating_space_heating_electrical_power
+        unit_of_measurement: "kW"
+        device_class: power
+        state_class: measurement
+        icon: mdi:radiator
+        availability: >-
+          {{ has_value('sensor.heating_heat_pump_current_electrical_power')
+             and has_value('sensor.heating_heat_pump_status_raw') }}
+        state: >-
+          {% if states('sensor.heating_heat_pump_status_raw') | int(-1) == 1 %}
+            {% set p = states('sensor.heating_heat_pump_current_electrical_power') | float(0) %}
+            {% set u = state_attr('sensor.heating_heat_pump_current_electrical_power',
+                                  'unit_of_measurement') %}
+            {{ ((p / 1000) if u in ['W', 'watt'] else p) | round(4) }}
+          {% else %}
+            0
+          {% endif %}
+
+      - name: "Heating Hot Water COP"
+        unique_id: heating_hot_water_cop
+        state_class: measurement
+        icon: mdi:water-boiler
+        availability: >-
+          {{ has_value('sensor.heating_hot_water_thermal_cumulative')
+             and has_value('sensor.heating_hot_water_electrical_cumulative')
+             and states('sensor.heating_hot_water_electrical_cumulative') | float(0) > 0.5 }}
+        state: >-
+          {% set th = states('sensor.heating_hot_water_thermal_cumulative') | float(0) %}
+          {% set el = states('sensor.heating_hot_water_electrical_cumulative') | float(0) %}
+          {{ (th / el) | round(2) }}
+
+      - name: "Heating Space Heating COP"
+        unique_id: heating_space_heating_cop
+        state_class: measurement
+        icon: mdi:radiator
+        availability: >-
+          {{ has_value('sensor.heating_space_heating_thermal_cumulative')
+             and has_value('sensor.heating_space_heating_electrical_cumulative')
+             and states('sensor.heating_space_heating_electrical_cumulative') | float(0) > 0.5 }}
+        state: >-
+          {% set th = states('sensor.heating_space_heating_thermal_cumulative') | float(0) %}
+          {% set el = states('sensor.heating_space_heating_electrical_cumulative') | float(0) %}
+          {{ (th / el) | round(2) }}
+
+sensor:
+  - platform: integration
+    source: sensor.heating_space_heating_electrical_power
+    name: "Heating Space Heating Electrical Energy"
+    unique_id: heating_space_heating_electrical_energy
+    unit_time: h
+    round: 3
+    method: left
+
+utility_meter:
+  heating_space_heating_energy_today:
+    source: sensor.heating_space_heating_electrical_energy
+    name: "Heating Space Heating Energy Today"
+    cycle: daily
+
+  heating_space_heating_energy_this_month:
+    source: sensor.heating_space_heating_electrical_energy
+    name: "Heating Space Heating Energy This Month"
+    cycle: monthly
+
+  # No cycle: heat and electricity run over the same time from the first start.
+  heating_hot_water_electrical_cumulative:
+    source: sensor.heating_hot_water_electrical_energy
+    name: "Heating Hot Water Electrical Cumulative"
+
+  heating_hot_water_thermal_cumulative:
+    source: sensor.heating_heat_pump_thermal_energy_dhw_total
+    name: "Heating Hot Water Thermal Cumulative"
+
+  heating_space_heating_electrical_cumulative:
+    source: sensor.heating_space_heating_electrical_energy
+    name: "Heating Space Heating Electrical Cumulative"
+
+  heating_space_heating_thermal_cumulative:
+    source: sensor.heating_heat_pump_thermal_energy_heating_total
+    name: "Heating Space Heating Thermal Cumulative"

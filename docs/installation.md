@@ -1,85 +1,65 @@
 # Installation
 
-## Prerequisites
+Two steps that stand on their own: **read** the plant, then **control** it. Reading changes nothing on the heat pump.
 
-- Home Assistant Core 2026.4 or newer (older versions probably work; not tested)
-- The built-in `modbus` integration is available (it ships with HA — no HACS
-  needed)
-- Your Hoval TTE-GW gateway is reachable on the network
+Tested with Home Assistant 2026.12. The Hoval gateway (TTE-GW) must be in the network, with Modbus TCP on port 502 and a fixed address.
 
-## Step 1 — Add gateway IP to `secrets.yaml`
+## 1. Read
 
-Edit your `secrets.yaml` (in the same directory as `configuration.yaml`):
+1. In `secrets.yaml`:
 
-```yaml
-hoval_gateway_host: "192.168.1.50"  # replace with your gateway IP
-```
+   ```yaml
+   hoval_gateway_host: "192.168.1.50"  # address of your gateway
+   ```
 
-If you don't have a `secrets.yaml` yet, create one. Make sure it's in
-`.gitignore` if you version your HA config.
+2. In `configuration.yaml`, if not there yet:
 
-## Step 2 — Enable packages in `configuration.yaml`
+   ```yaml
+   homeassistant:
+     packages: !include_dir_named packages
+   ```
 
-If you don't already use packages, add this to your `configuration.yaml`:
+3. Copy [`heating_modbus.yaml`](../homeassistant/packages/heating_modbus.yaml) to `<config>/packages/`.
+4. Restart Home Assistant. A reload is not enough for a new Modbus hub.
+5. Compare with the panel: outdoor temperature, tank temperature, mode. If a value is wrong or missing, compare the register in [registers](registers.md) with Hoval's list for your plant.
 
-```yaml
-homeassistant:
-  packages: !include_dir_named packages
-```
+## 2. Control
 
-## Step 3 — Drop the package file in place
+Before you start:
 
-Copy `homeassistant/packages/heating_modbus.yaml` from this repository into
-your HA config directory:
+- Your plant should match the [reference plant](plant.md): one heating circuit, passive cooling, a separate tank. For anything else read [control](control.md) first and adapt the registers.
+- The hot water limit 05-057 on the panel must not be lower than the boost setpoint (60 °C). See [parameters](parameters.md).
+- Note the present values of 1561, 1478, 1487, 1496, 1497, 1498 and 27510. The blueprint overwrites them.
+- No other program may write to the same registers.
 
-```
-<HA config>/
-├── configuration.yaml
-├── secrets.yaml
-└── packages/
-    └── heating_modbus.yaml      # ← put it here
-```
+Then:
 
-## Step 4 — Restart Home Assistant
+1. Copy the other files from [`packages/`](../homeassistant/packages/) to `<config>/packages/`. In `heating_demand.yaml` make one helper per valve.
+2. Copy the folder [`blueprints/automation/hoval_ultrasource/`](../homeassistant/blueprints/automation/hoval_ultrasource/) to `<config>/blueprints/automation/`.
+3. Per room you need a temperature sensor, a setpoint and a valve that Home Assistant can open. For cooling also a sensor on the return pipe and a dew point. See [`examples/room.yaml`](../homeassistant/examples/room.yaml).
+4. Restart, then set the four season limits (14 / 22 / 26 °C, night 15 °C).
+5. Create one automation per valve, and the supply automation last. From then on the heat pump is controlled. See [`examples/automations.yaml`](../homeassistant/examples/automations.yaml).
+6. Watch the first days: `input_select.heating_supply_mode`, `sensor.heating_supply_status`, the tank temperature and the flow.
 
-```bash
-ha core restart
-```
+### Back to Hoval's own control
 
-A YAML reload is not enough — the Modbus integration needs a full restart to
-pick up the new `modbus:` block.
+Switch the supply automation off and set the modes as they were. Usual: 1561 = 1, 1478 = 1, 1496 = 1, 27510 = 0, and the hot water setpoints on the panel. The valves must be open, or the floor stays cold.
 
-## Step 5 — Verify
+## Optional
 
-In HA, go to **Developer Tools → States** and search for `heating_`. You
-should see ~70 entities (49 Modbus + 15 templates + 6 binary).
+| File | For |
+|---|---|
+| [`heating_solar_surplus.yaml`](../homeassistant/optional/heating_solar_surplus.yaml) | Hot water with PV surplus. Three sensor names to replace. |
+| [`heating_cop_check.yaml`](../homeassistant/optional/heating_cop_check.yaml) | COP from flow and temperatures. Needs electricity meters. |
+| [`heating_auxiliary_heat.yaml`](../homeassistant/optional/heating_auxiliary_heat.yaml) | Registers for auxiliary heat. **Without effect on the reference plant.** |
 
-Try a known-good sensor first:
+## Problems
 
-- `sensor.heating_outdoor_temperature` — should match what your weather
-  station reports (±2 °C)
-- `sensor.heating_hot_water_temperature_top` — should match the value you
-  see on the WFA-200 display
-
-If a sensor reads `unavailable` or `unknown` for more than a minute:
-
-1. Check **Settings → System → Logs** for `modbus` errors
-2. Verify the gateway IP in `secrets.yaml`
-3. Verify network connectivity: `ping <gateway-ip>` from the HA host
-4. Verify Modbus port: `nc -zv <gateway-ip> 502`
-
-## Step 6 — Optional: dashboard
-
-This repository does not ship a Lovelace dashboard. The entity names are
-self-explanatory and follow the pattern `sensor.heating_<area>_<measurement>`,
-so building a dashboard from scratch is straightforward.
-
-## Troubleshooting
-
-| Symptom | Cause | Fix |
-|---------|-------|-----|
-| All sensors `unavailable` | Gateway unreachable | Check network, IP, port |
-| Some sensors `unavailable`, some OK | Register doesn't exist on your installation | Run the scanner to identify which registers are valid |
-| Sensors read but values are wrong | Wrong scaling/sign interpretation, or different controller firmware | Compare your scanner output against this repository's expected addresses |
-| `Connection refused` | Modbus is disabled on the gateway | Enable Modbus in the TTE-GW web interface |
-| Sensor lag of 1-2 minutes | `scan_interval: 60` defaults | Reduce `scan_interval` in the YAML if needed; don't go below 30 s |
+| Sign | Cause |
+|---|---|
+| All sensors unavailable | Address or port wrong, or another program holds the connection |
+| Some sensors unavailable | The register does not exist on your plant. Remove it. |
+| "Busy", exception 6 in the log | Too many requests. Raise `message_wait_milliseconds`. |
+| Heat pump cools or heats, valve stays closed | The demand of the room does not match `sensor.heating_supply_status` |
+| Hot water does not start | 05-057 below the boost setpoint, or 1561 is not 1 |
+| Floor stays cold in Auto | 27510 is 3 instead of 0 |

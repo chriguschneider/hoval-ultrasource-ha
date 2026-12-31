@@ -1,0 +1,42 @@
+# Example: what a room needs besides its demand helper. Copy per room.
+#
+# Expected from your own hardware:
+#   valve.living_room_heating_valve                    valve on the manifold
+#   sensor.living_room_temperature                     room temperature
+#   sensor.living_room_humidity                        room humidity
+#   sensor.living_room_heating_return_temperature      sensor on the return pipe
+
+input_number:
+  living_room_temperature_setpoint:
+    name: "Living Room Temperature Setpoint"
+    icon: mdi:thermometer
+    min: 16
+    max: 26
+    step: 0.5
+    unit_of_measurement: "°C"
+
+  bath_temperature_setpoint:
+    name: "Bath Temperature Setpoint"
+    icon: mdi:thermometer
+    min: 16
+    max: 26
+    step: 0.5
+    unit_of_measurement: "°C"
+
+template:
+  - sensor:
+      # Magnus formula. In a room with several sensors take the highest dew point.
+      - name: "Living Room Dew Point"
+        unique_id: living_room_dew_point
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        icon: mdi:water-thermometer
+        availability: >-
+          {{ has_value('sensor.living_room_temperature')
+             and states('sensor.living_room_humidity') | float(0) > 0 }}
+        state: >-
+          {% set t = states('sensor.living_room_temperature') | float(0) %}
+          {% set rh = states('sensor.living_room_humidity') | float(1) %}
+          {% set g = (rh / 100) | log + 17.625 * t / (243.04 + t) %}
+          {{ (243.04 * g / (17.625 - g)) | round(1) }}

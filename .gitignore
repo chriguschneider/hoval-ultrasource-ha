@@ -15,13 +15,9 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Scanner output (installation-specific)
-tools/hoval_scan_result_*.xlsx
-tools/hoval_wez1_*.xlsx
-tools/hoval_heatpump_*.xlsx
-tools/hoval_bruteforce_*.xlsx
-tools/hoval_*_partial.xlsx
-tools/scan_log.txt
+# Scanner output and Hoval's list (it belongs to Hoval)
+tools/*.csv
+tools/*.xlsx
 
 # HA secrets
 secrets.yaml
