@@ -1,0 +1,52 @@
+# Example: one instance of the supply blueprint and one per valve.
+#
+# Create them in the UI (Settings > Automations > Blueprints) or copy them into
+# automations.yaml. Replace weather.home, the valves and the room sensors.
+# The values are those of the reference plant; inputs left out use the default.
+
+- id: heating_supply
+  alias: Heating Supply
+  use_blueprint:
+    path: hoval_ultrasource/heating_supply.yaml
+    input:
+      mode_select: input_select.heating_supply_mode
+      cooling_setpoint: 18
+      buffer_temperature: sensor.heating_buffer_temperature
+      valve_demands:
+        - input_select.living_room_heating_valve_demand_status
+        - input_select.bath_heating_valve_demand_status
+      weather: weather.home
+      recheck_window_minutes: 5
+      hot_water_temperature: sensor.heating_hot_water_temperature_top
+      ww_normal_start: 47
+      # With a schedule helper for the times hot water should be ready:
+      # comfort_schedule: schedule.hot_water
+      # comfort_lead_minutes: 120
+      # With optional/heating_solar_surplus.yaml:
+      # surplus_signal: binary_sensor.heating_hot_water_pv_surplus
+      # surplus_forecast: sensor.solar_surplus_power
+      # With a house battery:
+      # battery_soc: sensor.house_battery_state_of_charge
+
+- id: living_room_heating_demand
+  alias: Living Room Heating Demand
+  use_blueprint:
+    path: hoval_ultrasource/heating_demand.yaml
+    input:
+      heating_valves: valve.living_room_heating_valve
+      demand_status: input_select.living_room_heating_valve_demand_status
+      temperature: sensor.living_room_temperature
+      temperature_setpoint: input_number.living_room_temperature_setpoint
+      # Needed for cooling: the return ends it, the dew point protects the floor.
+      return_temperature: sensor.living_room_heating_return_temperature
+      dew_point: sensor.living_room_dew_point
+
+- id: bath_heating_demand
+  alias: Bath Heating Demand
+  use_blueprint:
+    path: hoval_ultrasource/heating_demand.yaml
+    input:
+      heating_valves: valve.bath_heating_valve
+      demand_status: input_select.bath_heating_valve_demand_status
+      temperature: sensor.bath_temperature
+      temperature_setpoint: input_number.bath_temperature_setpoint

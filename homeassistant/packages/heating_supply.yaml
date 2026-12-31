@@ -1,0 +1,24 @@
+# Mode of the heat supply, and the catch-up timer of the supply blueprint.
+#
+# The blueprint decides the mode, writes the Hoval registers and shows the mode
+# here. Changing the select by hand changes nothing: the next run overwrites it.
+# The options must match the blueprint. What each mode writes: docs/control.md.
+
+input_select:
+  heating_supply_mode:
+    name: "Heating Supply Mode"
+    icon: mdi:sun-snowflake-variant
+    options:
+      - "Auto"
+      - "Standby"
+      - "Cooling"
+      - "RecheckCooling"
+      - "Hot Water"
+
+# Started when a hot water charge ends, so that a circulation window which fell
+# into the charge is made up for. The blueprint sets the running time.
+timer:
+  heating_recheck_catchup:
+    name: "Heating Recheck Catch-Up"
+    icon: mdi:timer-sync-outline
+    duration: "00:07:00"

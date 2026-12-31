@@ -1,0 +1,618 @@
+blueprint:
+  name: Heating Demand Automation
+  description: >-
+    One underfloor heating valve, one instance per valve. Works out what the room
+    wants (heating, cooling or off), shows it in the demand helper and opens the
+    valve when the plant delivers the same. Explanation: docs/control.md in
+    https://github.com/chriguschneider/hoval-ultrasource-ha
+  domain: automation
+  author: chriguschneider
+  input:
+    wiring:
+      name: Wiring
+      icon: mdi:valve
+      input:
+        heating_valves:
+          name: Underfloor Heating Valve
+          description: The underfloor heating valve to control.
+          selector:
+            entity:
+              domain: valve
+
+        supply_status:
+          name: Supply Status
+          description: Central supply status sensor (Off / Heating / Cooling / RecheckCooling).
+          default: sensor.heating_supply_status
+          selector:
+            entity:
+              domain: sensor
+
+        demand_status:
+          name: Demand Status
+          description: Per-valve demand helper that this room writes (off / heating / cooling).
+          selector:
+            entity:
+              domain: input_select
+
+    room_signal:
+      name: Room signal
+      icon: mdi:thermometer
+      input:
+        temperature:
+          name: Room Temperature Sensor
+          description: Room temperature sensor used as the control signal.
+          selector:
+            entity:
+              domain: sensor
+              device_class: temperature
+
+        temperature_setpoint:
+          name: Room Heating Temperature Setpoint
+          description: Desired room temperature.
+          selector:
+            entity:
+              domain: input_number
+
+        below_tolerance:
+          name: Start Heating Tolerance
+          description: How far below the setpoint counts as cold (heating starts).
+          default: -0.2
+          selector:
+            number:
+              min: -5
+              max: 0
+              step: 0.1
+              unit_of_measurement: '°C'
+        above_tolerance:
+          name: Warm Tolerance
+          description: How far above the setpoint counts as warm (heating released, re-evaluate). Cooling start is set separately by Cooling Start Offset.
+          default: 0.2
+          selector:
+            number:
+              min: 0
+              max: 5
+              step: 0.1
+              unit_of_measurement: '°C'
+
+        cooling_offset:
+          name: Cooling Start Offset (Shoulder)
+          description: How far above the setpoint cooling starts in shoulder season (decoupled from the heating tolerance).
+          default: 3
+          selector:
+            number:
+              min: 0
+              max: 8
+              step: 0.1
+              unit_of_measurement: '°C'
+
+        cooling_offset_sommer:
+          name: Cooling Start Offset (Summer)
+          description: How far above the setpoint cooling starts in summer season.
+          default: 2
+          selector:
+            number:
+              min: 0
+              max: 8
+              step: 0.1
+              unit_of_measurement: '°C'
+
+        persistence_time:
+          name: Persistence Time (Minutes)
+          description: How long the room must stay cold or warm before the automation reacts.
+          default: 15
+          selector:
+            number:
+              min: 0
+              max: 60
+              unit_of_measurement: minutes
+
+    loop_signals:
+      name: Loop signals (optional)
+      icon: mdi:pipe-valve
+      input:
+        supply_temperature:
+          name: Supply Temperature
+          description: Flow temperature of this loop. Only triggers a new evaluation.
+          default: []
+          selector:
+            entity:
+              domain: sensor
+              device_class: temperature
+
+        return_temperature:
+          name: Return Temperature
+          description: Return temperature of this loop. Cooling stops when it reaches the setpoint.
+          default: []
+          selector:
+            entity:
+              domain: sensor
+              device_class: temperature
+
+        dew_point:
+          name: Dew Point
+          description: Dew point of the room. Cooling stops when the return gets too close to it. Without this sensor there is no condensation guard.
+          default: []
+          selector:
+            entity:
+              domain: sensor
+              device_class: temperature
+
+        dew_point_margin:
+          name: Dew Point Margin
+          description: How far the return must stay above the dew point while cooling.
+          default: 2
+          selector:
+            number:
+              min: 0
+              max: 5
+              step: 0.1
+              unit_of_measurement: '°C'
+
+        cool_stop_offset_hochsommer:
+          name: Recheck Return Target Offset (High Summer)
+          description: High Summer stops a room when its return drops below setpoint + this offset (tested after each RecheckCooling window). 0 = setpoint.
+          default: 1
+          selector:
+            number:
+              min: -2
+              max: 2
+              step: 0.1
+              unit_of_measurement: '°C'
+
+    season:
+      name: Season
+      icon: mdi:sun-snowflake-variant
+      input:
+        season_status:
+          name: Season Status
+          description: Central season helper (Winter / Shoulder / Summer / High Summer).
+          default: input_select.heating_season
+          selector:
+            entity:
+              domain: input_select
+
+    frost_protection:
+      name: Frost protection (optional)
+      icon: mdi:snowflake-alert
+      input:
+        frost_protection_enabled:
+          name: Frost Protection
+          description: >-
+            When enabled, this room only heats to the frost setpoint below
+            instead of the room setpoint. An active event in the override
+            calendar (if wired) temporarily restores normal heating to the room
+            setpoint. Cooling is never affected. Off = normal heating.
+          default: false
+          selector:
+            boolean:
+
+        frost_protection_setpoint:
+          name: Frost Protection Setpoint
+          description: Heating target while frost protection is active (e.g. 5 °C).
+          default: 5
+          selector:
+            number:
+              min: 3
+              max: 15
+              step: 0.5
+              unit_of_measurement: '°C'
+
+        frost_protection_calendar:
+          name: Frost Protection Override Calendar
+          description: >-
+            Optional. While an event is active in this calendar, frost protection
+            is suspended and the room heats to the room setpoint. Leave unset to
+            rely on the toggle alone.
+          default:
+          selector:
+            entity:
+              domain: calendar
+
+    window_guard:
+      name: Window guard (optional)
+      icon: mdi:window-open-variant
+      input:
+        window_sensors:
+          name: Window Sensors
+          description: >-
+            Window sensors of this room. While any reports open/tilted (or
+            'on' for binary contacts), heating is blocked. Leave empty to
+            disable the guard.
+          default: []
+          selector:
+            entity:
+              domain:
+                - sensor
+                - binary_sensor
+              multiple: true
+
+        window_rearm_minutes:
+          name: Window Re-Arm Delay
+          description: >-
+            How long heating stays blocked after the last window closed
+            (the thermal mass recovers the short ventilation dip on its own).
+          default: 60
+          selector:
+            number:
+              min: 0
+              max: 240
+              step: 5
+              unit_of_measurement: min
+
+        window_safety_floor:
+          name: Window Guard Safety Floor
+          description: >-
+            Below this room temperature, heating runs despite open windows.
+          default: 16
+          selector:
+            number:
+              min: 5
+              max: 20
+              step: 0.5
+              unit_of_measurement: '°C'
+
+    heating_window:
+      name: Heating window (optional)
+      icon: mdi:calendar-clock
+      input:
+        heating_window_schedule:
+          name: Heating Window Schedule
+          description: >-
+            Optional schedule helper. While it is on and the season is Winter,
+            this room heats regardless of its temperature (the window guard
+            still applies). Leave empty to disable.
+          default: []
+          selector:
+            entity:
+              domain: schedule
+
+    setpoint_boost:
+      name: Setpoint boost and setback (optional)
+      icon: mdi:thermometer-chevron-up
+      input:
+        setpoint_boost_schedule:
+          name: Setpoint Boost Schedule
+          description: >-
+            Optional schedule helper. While it is on, this room heats to its
+            setpoint plus the boost offset (cooling keeps the plain setpoint).
+            Start it hours before the room should be warm, the floor is slow.
+            Leave empty to disable.
+          default: []
+          selector:
+            entity:
+              domain: schedule
+
+        setpoint_boost_offset:
+          name: Setpoint Boost Offset
+          description: How much the heating setpoint is raised while the boost schedule is on.
+          default: 1
+          selector:
+            number:
+              min: 0
+              max: 3
+              step: 0.1
+              unit_of_measurement: '°C'
+
+        setpoint_setback_schedule:
+          name: Setpoint Setback Schedule
+          description: >-
+            Optional schedule helper. While it is on, this room heats only to
+            its setpoint minus the setback offset (cooling keeps the plain
+            setpoint). While the boost schedule is on as well, the boost wins.
+            Leave empty to disable.
+          default: []
+          selector:
+            entity:
+              domain: schedule
+
+        setpoint_setback_offset:
+          name: Setpoint Setback Offset
+          description: How much the heating setpoint is lowered while the setback schedule is on.
+          default: 1
+          selector:
+            number:
+              min: 0
+              max: 3
+              step: 0.1
+              unit_of_measurement: '°C'
+
+trigger_variables:
+  room_temp_sensor: !input temperature
+  room_setpoint: !input temperature_setpoint
+  below_tol: !input below_tolerance
+  above_tol: !input above_tolerance
+  cooling_offset: !input cooling_offset
+  cooling_offset_sommer: !input cooling_offset_sommer
+  return_temp_entity: !input return_temperature
+  cool_stop_offset_hochsommer: !input cool_stop_offset_hochsommer
+  frost_enabled: !input frost_protection_enabled
+  frost_setpoint: !input frost_protection_setpoint
+  frost_cal: !input frost_protection_calendar
+  window_sensors: !input window_sensors
+  window_rearm: !input window_rearm_minutes
+  heat_window: !input heating_window_schedule
+  boost_schedule: !input setpoint_boost_schedule
+  boost_offset: !input setpoint_boost_offset
+  setback_schedule: !input setpoint_setback_schedule
+  setback_offset: !input setpoint_setback_offset
+
+variables:
+  room_temp_sensor: !input temperature
+  room_setpoint: !input temperature_setpoint
+  below_tol: !input below_tolerance
+  above_tol: !input above_tolerance
+  cooling_offset: !input cooling_offset
+  cooling_offset_sommer: !input cooling_offset_sommer
+  season_entity: !input season_status
+  return_temp_entity: !input return_temperature
+  dew_point_entity: !input dew_point
+  dew_margin: !input dew_point_margin
+  cool_stop_offset_hochsommer: !input cool_stop_offset_hochsommer
+  supply_entity: !input supply_status
+  demand_entity: !input demand_status
+  frost_enabled: !input frost_protection_enabled
+  frost_setpoint: !input frost_protection_setpoint
+  frost_cal: !input frost_protection_calendar
+  window_sensors: !input window_sensors
+  window_rearm: !input window_rearm_minutes
+  window_floor: !input window_safety_floor
+  heat_window: !input heating_window_schedule
+  boost_schedule: !input setpoint_boost_schedule
+  boost_offset: !input setpoint_boost_offset
+  setback_schedule: !input setpoint_setback_schedule
+  setback_offset: !input setpoint_setback_offset
+
+# Every trigger only starts a new evaluation, the action below decides.
+trigger:
+  - platform: template
+    value_template: >-
+      {% set cal_active = frost_cal not in [none, '']
+           and is_state(frost_cal, 'on') %}
+      {% set frost_on = frost_enabled and not cal_active %}
+      {% set shift = (boost_offset | float(0))
+           if (boost_schedule != [] and is_state(boost_schedule, 'on'))
+           else (0 - (setback_offset | float(0)))
+           if (setback_schedule != [] and is_state(setback_schedule, 'on'))
+           else 0 %}
+      {% set sp_heat = (frost_setpoint | float(5)) if frost_on
+           else (states(room_setpoint) | float(0)) + shift %}
+      {{ states(room_temp_sensor) | float(99) < sp_heat + below_tol }}
+    for:
+      minutes: !input persistence_time
+    id: ev
+  - platform: template
+    value_template: >-
+      {% set cal_active = frost_cal not in [none, '']
+           and is_state(frost_cal, 'on') %}
+      {% set frost_on = frost_enabled and not cal_active %}
+      {% set shift = (boost_offset | float(0))
+           if (boost_schedule != [] and is_state(boost_schedule, 'on'))
+           else (0 - (setback_offset | float(0)))
+           if (setback_schedule != [] and is_state(setback_schedule, 'on'))
+           else 0 %}
+      {% set sp_heat = (frost_setpoint | float(5)) if frost_on
+           else (states(room_setpoint) | float(0)) + shift %}
+      {{ states(room_temp_sensor) | float(-99) > sp_heat + above_tol }}
+    for:
+      minutes: !input persistence_time
+    id: ev
+  - platform: template
+    value_template: >-
+      {{ states(room_temp_sensor) | float(-99) >
+         states(room_setpoint) | float(0) + cooling_offset }}
+    for:
+      minutes: !input persistence_time
+    id: ev
+  - platform: template
+    value_template: >-
+      {{ states(room_temp_sensor) | float(-99) >
+         states(room_setpoint) | float(0) + cooling_offset_sommer }}
+    for:
+      minutes: !input persistence_time
+    id: ev
+  - platform: state
+    entity_id: !input supply_status
+    id: ev
+  - platform: state
+    entity_id: !input season_status
+    id: ev
+  - platform: template
+    value_template: >-
+      {{ frost_cal not in [none, ''] and is_state(frost_cal, 'on') }}
+    id: ev
+  - platform: template
+    value_template: >-
+      {{ frost_cal not in [none, ''] and is_state(frost_cal, 'off') }}
+    id: ev
+  - platform: state
+    entity_id: !input supply_temperature
+    id: ev
+  - platform: state
+    entity_id: !input return_temperature
+    id: ev
+  - platform: state
+    entity_id: !input dew_point
+    id: ev
+  - platform: template
+    value_template: >-
+      {{ window_sensors | count > 0
+         and expand(window_sensors)
+             | selectattr('state', 'in', ['open', 'tilted', 'on'])
+             | list | count > 0 }}
+    id: ev
+  - platform: template
+    value_template: >-
+      {{ window_sensors | count > 0
+         and expand(window_sensors)
+             | selectattr('state', 'in', ['open', 'tilted', 'on'])
+             | list | count == 0
+         and expand(window_sensors)
+             | selectattr('state', 'in', ['closed', 'off'])
+             | selectattr('last_changed', 'gt',
+                          now() - timedelta(minutes=window_rearm))
+             | list | count == 0 }}
+    id: ev
+  - platform: template
+    value_template: >-
+      {{ heat_window != [] and is_state(heat_window, 'on') }}
+    id: ev
+  - platform: template
+    value_template: >-
+      {{ heat_window != [] and is_state(heat_window, 'off') }}
+    id: ev
+  - platform: template
+    value_template: >-
+      {{ boost_schedule != [] and is_state(boost_schedule, 'on') }}
+    id: ev
+  - platform: template
+    value_template: >-
+      {{ boost_schedule != [] and is_state(boost_schedule, 'off') }}
+    id: ev
+  - platform: template
+    value_template: >-
+      {{ setback_schedule != [] and is_state(setback_schedule, 'on') }}
+    id: ev
+  - platform: template
+    value_template: >-
+      {{ setback_schedule != [] and is_state(setback_schedule, 'off') }}
+    id: ev
+  - platform: time_pattern
+    hours: "/1"
+    id: ev
+  - platform: homeassistant
+    event: start
+    id: ev
+  - platform: time
+    at: "00:00:00"
+    id: ev
+
+condition: []
+
+action:
+  - variables:
+      season: >-
+        {% set raw = states(season_entity) %}
+        {{ {'Winter': 'winter', 'Shoulder': 'shoulder',
+            'Summer': 'sommer', 'High Summer': 'hochsommer'}.get(raw, 'shoulder') }}
+
+  # 1) What the room wants. Condensation guard before everything else in
+  #    cooling, window guard only for heating. Without a room temperature or a
+  #    setpoint the valve closes.
+  - variables:
+      desired_demand_raw: >-
+        {% set room = states(room_temp_sensor) | float(none) %}
+        {% set sp = states(room_setpoint) | float(none) %}
+        {% set cal_active = frost_cal not in [none, '']
+             and is_state(frost_cal, 'on') %}
+        {% set frost_on = frost_enabled and not cal_active %}
+        {% set boost_on = boost_schedule != []
+             and is_state(boost_schedule, 'on') %}
+        {% set setback_on = setback_schedule != []
+             and is_state(setback_schedule, 'on') %}
+        {% set sp_shift = (boost_offset | float(0)) if boost_on
+             else (0 - (setback_offset | float(0))) if setback_on
+             else 0 %}
+        {% set sp_shifted = (sp + sp_shift) if sp is not none else sp %}
+        {% set sp_heat = (frost_setpoint | float(5))
+             if (frost_on and sp is not none) else sp_shifted %}
+        {% set current = states(demand_entity) %}
+        {% set supply = (states(supply_entity) or '') | trim | lower %}
+        {% set return_t = (states(return_temp_entity) | float(none))
+             if return_temp_entity not in [none, '', []] else none %}
+        {% set dew = (states(dew_point_entity) | float(none))
+             if dew_point_entity not in [none, '', []] else none %}
+        {% set condensation = dew is not none and return_t is not none
+             and return_t <= dew + dew_margin %}
+        {% set s = season | trim %}
+        {% set cold = room is not none and sp_heat is not none
+             and (room < sp_heat + below_tol
+                  or (current == 'heating' and room <= sp_heat + above_tol)) %}
+        {# Cooling ends on the return temperature: a cold return means the floor
+           is cold. The room air follows hours later. #}
+        {% set cool_stop_offset = cool_stop_offset_hochsommer
+             if s == 'hochsommer' else 0 %}
+        {% set cool_stop = return_t is not none and sp is not none
+             and return_t <= sp + cool_stop_offset %}
+        {% set win_open = window_sensors | count > 0
+             and expand(window_sensors)
+                 | selectattr('state', 'in', ['open', 'tilted', 'on'])
+                 | list | count > 0 %}
+        {% set win_recent = window_sensors | count > 0
+             and expand(window_sensors)
+                 | selectattr('state', 'in', ['closed', 'off'])
+                 | selectattr('last_changed', 'gt',
+                              now() - timedelta(minutes=window_rearm))
+                 | list | count > 0 %}
+        {% set window_block = (win_open or win_recent)
+             and room is not none and room >= window_floor %}
+        {% set heat_window_on = heat_window != []
+             and is_state(heat_window, 'on') %}
+        {% if room is none or sp is none %}off
+
+
+        {# Circulation window: every loop opens so that its return is measured. #}
+        {%- elif supply == 'recheckcooling' %}
+          {%- if condensation %}off
+          {%- else %}cooling{% endif %}
+
+        {%- elif s == 'winter' %}
+          {%- if (cold or heat_window_on) and not window_block %}heating
+          {%- else %}off{% endif %}
+
+        {%- elif s == 'shoulder' %}
+          {%- if cold and not window_block %}heating
+          {%- elif room > sp + cooling_offset %}
+            {%- if condensation %}off
+            {%- elif cool_stop %}off
+            {%- else %}cooling{% endif %}
+          {%- else %}off{% endif %}
+
+        {%- elif s == 'sommer' %}
+          {%- if room > sp + cooling_offset_sommer %}
+            {%- if condensation %}off
+            {%- elif cool_stop %}off
+            {%- else %}cooling{% endif %}
+          {%- else %}off{% endif %}
+
+        {%- elif s == 'hochsommer' %}
+          {%- if condensation %}off
+          {%- elif cool_stop %}off
+          {%- elif return_t is not none and current == 'cooling' %}cooling
+          {%- elif room > sp + cooling_offset_sommer %}cooling
+          {%- else %}off{% endif %}
+
+        {%- else %}off{% endif %}
+  - variables:
+      desired_demand: "{{ desired_demand_raw | trim }}"
+
+  # 2) Show it to the supply blueprint.
+  - alias: Publish demand
+    service: input_select.select_option
+    target:
+      entity_id: !input demand_status
+    data:
+      option: "{{ desired_demand }}"
+
+  # 3) Open only when the plant delivers the same. A missing valve does not
+  #    stop the run.
+  - alias: Match demand against supply
+    choose:
+      - conditions:
+          - condition: template
+            value_template: >-
+              {% set sup = (states(supply_entity) or '') | trim | lower %}
+              {{ desired_demand != 'off'
+                 and (desired_demand == sup
+                      or (desired_demand == 'cooling' and sup == 'recheckcooling')) }}
+        sequence:
+          - service: valve.open_valve
+            target:
+              entity_id: !input heating_valves
+            continue_on_error: true
+    default:
+      - service: valve.close_valve
+        target:
+          entity_id: !input heating_valves
+        continue_on_error: true
+
+mode: restart

@@ -1,0 +1,874 @@
+blueprint:
+  name: Heating Supply Automation
+  description: >-
+    Central control of a Hoval UltraSource over Modbus, one instance per house.
+    Derives the season from the weather forecast, picks one mode from the demand
+    of all rooms and the state of the hot water tank, and writes the Hoval
+    registers. Explanation: docs/control.md in
+    https://github.com/chriguschneider/hoval-ultrasource-ha
+  domain: automation
+  author: chriguschneider
+  input:
+    heating_supply:
+      name: Heating Supply
+      icon: mdi:heat-pump
+      input:
+        mode_select:
+          name: Mode selector
+          description: Helper that shows the decided mode. Options Auto / Standby / Cooling / RecheckCooling / Hot Water.
+          selector:
+            entity:
+              domain: input_select
+        cooling_setpoint:
+          name: Cooling flow setpoint
+          description: >-
+            Flow temperature in Cooling mode. Never below 16 °C, moisture would
+            condense on the floor.
+          default: 19
+          selector:
+            number:
+              min: 16
+              max: 25
+              step: 0.5
+              unit_of_measurement: "°C"
+        buffer_temperature:
+          name: Buffer temperature
+          description: >-
+            Current buffer-tank temperature sensor
+            (e.g. sensor.heating_buffer_temperature).
+          selector:
+            entity:
+              domain: sensor
+              device_class: temperature
+
+    demand:
+      name: Demand
+      icon: mdi:heating-coil
+      input:
+        valve_demands:
+          name: Valve demand helpers
+          description: >-
+            The demand helper of every valve, options off / heating / cooling.
+            Helpers in the same area count as one room.
+          selector:
+            entity:
+              domain: input_select
+              multiple: true
+
+    weather_season:
+      name: Weather & season
+      icon: mdi:weather-partly-cloudy
+      input:
+        season_status:
+          name: Season Status
+          description: Season helper this automation writes (Winter / Shoulder / Summer / High Summer).
+          default: input_select.heating_season
+          selector:
+            entity:
+              domain: input_select
+
+        weather:
+          name: Weather
+          description: Weather entity with an hourly forecast.
+          selector:
+            entity:
+              domain: weather
+
+        winter_max:
+          name: Max Temperature Winter
+          description: >-
+            Up to this forecast peak it is Winter (no cooling).
+          default: input_number.heating_season_winter_max
+          selector:
+            entity:
+              domain: input_number
+        shoulder_max:
+          name: Max Temperature Shoulder
+          description: >-
+            Below this forecast peak it is Shoulder, from here on Summer (no
+            heating).
+          default: input_number.heating_season_shoulder_max
+          selector:
+            entity:
+              domain: input_number
+        summer_max:
+          name: Max Temperature Summer
+          description: >-
+            From this forecast peak on it is High Summer, if the night stays
+            warm as well (next input).
+          default: input_number.heating_season_summer_max
+          selector:
+            entity:
+              domain: input_number
+        high_summer_night_min:
+          name: Min Night Temperature High Summer
+          description: >-
+            Lowest forecast temperature that still allows High Summer. After a
+            cooler night the floor needs no cooling ahead of the heat.
+          default: input_number.heating_season_high_summer_night_min
+          selector:
+            entity:
+              domain: input_number
+        recheck_hours:
+          name: Recheck interval (High Summer)
+          description: How often (hours, from 00:00) High Summer starts a cooling recheck.
+          default: 3
+          selector:
+            number:
+              min: 1
+              max: 12
+              step: 1
+              unit_of_measurement: "h"
+        recheck_window_minutes:
+          name: Recheck window length (High Summer)
+          description: >-
+            How many minutes the RecheckCooling circulation window stays open
+            at the start of each recheck interval.
+          default: 7
+          selector:
+            number:
+              min: 2
+              max: 30
+              step: 1
+              unit_of_measurement: "min"
+        recheck_catchup_timer:
+          name: Recheck catch-up timer
+          description: >-
+            Timer started when a hot water charge ends, to make up for a
+            circulation window that fell into the charge.
+          default: timer.heating_recheck_catchup
+          selector:
+            entity:
+              domain: timer
+
+    start_gate:
+      name: Shoulder start gate (optional)
+      icon: mdi:boom-gate
+      input:
+        start_gate_enabled:
+          name: Start Gate
+          description: >-
+            Off: a single cold room starts the heating. On: with warm days ahead
+            the start waits for one of the conditions below. Not used on the
+            reference plant so far.
+          default: false
+          selector:
+            boolean:
+        gate_horizon_hours:
+          name: Warm-Ahead Horizon
+          description: >-
+            Forecast window for the warm-ahead peak (hours; capped by what
+            the weather integration delivers).
+          default: 72
+          selector:
+            number:
+              min: 24
+              max: 120
+              step: 12
+              unit_of_measurement: "h"
+        warm_ahead_threshold:
+          name: Warm-Ahead Threshold
+          description: >-
+            Gate arms when the forecast peak reaches this value (default
+            mirrors Max Temperature Shoulder).
+          default: 22
+          selector:
+            number:
+              min: 10
+              max: 35
+              step: 0.5
+              unit_of_measurement: "°C"
+        start_quorum:
+          name: Start Quorum (Rooms)
+          description: This many rooms demanding heating start the supply despite warm days ahead.
+          default: 3
+          selector:
+            number:
+              min: 1
+              max: 10
+              step: 1
+              unit_of_measurement: rooms
+        escalation_hours:
+          name: Single-Room Escalation
+          description: A room demanding heating this long starts the supply despite the gate.
+          default: 4
+          selector:
+            number:
+              min: 1
+              max: 24
+              step: 0.5
+              unit_of_measurement: "h"
+        buffer_start_above:
+          name: Buffer Harvest Threshold
+          description: >-
+            Above this buffer temperature a single room may start (harvesting
+            stored heat, pump only). Keep clearly above the typical Shoulder
+            flow setpoint so the Hoval does not recharge the buffer.
+          default: 28
+          selector:
+            number:
+              min: 22
+              max: 40
+              step: 0.5
+              unit_of_measurement: "°C"
+        compressor_modulation:
+          name: Compressor Modulation
+          description: >-
+            Compressor modulation sensor (sensor.heating_heat_pump_modulation,
+            0 % = off). While running, the gate never cuts the circuit. Leave
+            empty to skip this branch.
+          default:
+          selector:
+            entity:
+              domain: sensor
+
+    hot_water:
+      name: Hot Water
+      icon: mdi:water-boiler
+      input:
+        hot_water_temperature:
+          name: Hot water top temperature
+          description: >-
+            Upper tank sensor
+            (sensor.heating_hot_water_temperature_top).
+          selector:
+            entity:
+              domain: sensor
+              device_class: temperature
+        ww_eco_temp:
+          name: Eco target
+          description: The tank is charged to this temperature without PV surplus.
+          default: 45
+          selector:
+            number:
+              min: 30
+              max: 65
+              step: 0.5
+              unit_of_measurement: "°C"
+        ww_eco_start:
+          name: Eco start point
+          description: An eco charge starts below this.
+          default: 35
+          selector:
+            number:
+              min: 25
+              max: 65
+              step: 0.5
+              unit_of_measurement: "°C"
+        ww_normal_temp:
+          name: Normal target (PV surplus)
+          description: >-
+            Temperature the tank is charged to on PV surplus. At this point the
+            setpoint drops from the boost value back to it and the heat pump
+            stops. Must stay below the boost setpoint.
+          default: 53
+          selector:
+            number:
+              min: 30
+              max: 65
+              step: 0.5
+              unit_of_measurement: "°C"
+        ww_normal_boost:
+          name: Boost setpoint (while charging)
+          description: >-
+            Setpoint while a charge runs. It lies more than 10 K above the tank
+            so that the heat pump starts at once. It does not make the tank
+            hotter, the target ends the charge. Not above the limit in
+            controller parameter 05-057.
+          default: 60
+          selector:
+            number:
+              min: 30
+              max: 65
+              step: 0.5
+              unit_of_measurement: "°C"
+        ww_normal_start:
+          name: Normal start point (PV surplus)
+          description: >-
+            In Summer and High Summer, a charge on PV surplus starts below this.
+            In Winter and Shoulder it starts anywhere below the target.
+          default: 43
+          selector:
+            number:
+              min: 25
+              max: 65
+              step: 0.5
+              unit_of_measurement: "°C"
+
+        comfort_schedule:
+          name: Comfort schedule
+          description: >-
+            Schedule helper with the times hot water should be ready. The tank
+            is brought to the eco target before each block. Leave empty if you
+            do not need it.
+          default:
+          selector:
+            entity:
+              domain: schedule
+        comfort_lead_minutes:
+          name: Comfort lead time
+          description: >-
+            How long before each block the charge may start. The tank gains
+            about 7.5 K per hour.
+          default: 90
+          selector:
+            number:
+              min: 15
+              max: 240
+              step: 15
+              unit_of_measurement: "min"
+        ww_comfort_start:
+          name: Comfort start point
+          description: >-
+            In the lead time a charge starts below this and stops at the eco
+            target. Keep it about 1 K below that target.
+          default: 44
+          selector:
+            number:
+              min: 25
+              max: 65
+              step: 0.5
+              unit_of_measurement: "°C"
+        ww_night_start:
+          name: Night start
+          description: >-
+            From this time the eco setpoint is lowered, so that the tank is not
+            recharged overnight.
+          default: "22:00:00"
+          selector:
+            time:
+        ww_night_end:
+          name: Night end (latest)
+          description: >-
+            The night ends with the lead time of the morning block, at the
+            latest at this time.
+          default: "06:00:00"
+          selector:
+            time:
+        ww_night_temp:
+          name: Night setpoint
+          description: >-
+            Eco setpoint at night. The heat pump restarts 10 K below it, so 30
+            means it does not start in a normal night.
+          default: 30
+          selector:
+            number:
+              min: 10
+              max: 45
+              step: 1
+              unit_of_measurement: "°C"
+
+    hot_water_rules:
+      name: Hot Water Rules
+      icon: mdi:solar-power-variant
+      input:
+        surplus_signal:
+          name: PV surplus signal
+          description: >-
+            On while the PV surplus covers the draw of the heat pump
+            (binary_sensor.heating_hot_water_pv_surplus from
+            optional/heating_solar_surplus.yaml). Leave empty without PV: the
+            tank is then charged to the eco target only.
+          default:
+          selector:
+            entity:
+              domain: binary_sensor
+        battery_soc:
+          name: Battery state of charge
+          description: >-
+            Charge of the house battery in %. Leave empty without a battery.
+            While the sensor is unavailable no surplus charge starts.
+          default:
+          selector:
+            entity:
+              domain: sensor
+              device_class: battery
+        surplus_soc_min:
+          name: Min battery SoC for solar surplus
+          description: >-
+            A surplus charge starts only when the battery is at least this full.
+          default: 95
+          selector:
+            number:
+              min: 50
+              max: 100
+              step: 1
+              unit_of_measurement: "%"
+              mode: slider
+        surplus_forecast:
+          name: Surplus forecast
+          description: >-
+            Sensor whose `forecast` attribute holds the expected PV surplus as
+            hourly rows [start, kW]. A charge starts only when the surplus until
+            the end of the window covers it. Leave empty to skip this test.
+          default:
+          selector:
+            entity:
+              domain: sensor
+        surplus_window_start:
+          name: Solar surplus window start
+          description: A surplus charge may start from this time.
+          default: "12:00:00"
+          selector:
+            time:
+        surplus_window_end:
+          name: Solar surplus window end
+          description: >-
+            ... and until this time.
+          default: "17:00:00"
+          selector:
+            time:
+        ww_charge_kwh_per_k:
+          name: Charge energy per K
+          description: >-
+            Electricity per K of tank temperature, for the forecast test above.
+            Measured on the reference plant: 1.5 kWh for 42 to 54 °C, about 0.13.
+          default: 0.13
+          selector:
+            number:
+              min: 0.02
+              max: 0.5
+              step: 0.01
+              unit_of_measurement: "kWh/K"
+
+# The Modbus hub "Hoval Gateway" and the sensors of heating_modbus.yaml are
+# fixed in this blueprint.
+
+trigger_variables:
+  gate_enabled: !input start_gate_enabled
+  buffer_entity: !input buffer_temperature
+  gate_buffer_start: !input buffer_start_above
+
+variables:
+  mode_entity: !input mode_select
+  valve_demands_list: !input valve_demands
+  cooling_sp: !input cooling_setpoint
+  weather_entity: !input weather
+  winter_max_entity: !input winter_max
+  shoulder_max_entity: !input shoulder_max
+  summer_max_entity: !input summer_max
+  night_min_entity: !input high_summer_night_min
+  surplus_entity: !input surplus_signal
+  soc_entity: !input battery_soc
+  surplus_soc_min: !input surplus_soc_min
+  forecast_entity: !input surplus_forecast
+  surplus_start: !input surplus_window_start
+  surplus_end: !input surplus_window_end
+  kwh_per_k: !input ww_charge_kwh_per_k
+  comfort_entity: !input comfort_schedule
+  comfort_lead: !input comfort_lead_minutes
+  ww_comfort_start: !input ww_comfort_start
+  ww_night_from: !input ww_night_start
+  ww_night_to: !input ww_night_end
+  ww_night_sp: !input ww_night_temp
+  ww_eco: !input ww_eco_temp
+  ww_normal: !input ww_normal_temp
+  ww_boost: !input ww_normal_boost
+  ww_eco_start: !input ww_eco_start
+  ww_normal_start: !input ww_normal_start
+  season_entity: !input season_status
+  ww_top_entity: !input hot_water_temperature
+  recheck_hours: !input recheck_hours
+  recheck_window: !input recheck_window_minutes
+  recheck_catchup_timer: !input recheck_catchup_timer
+  gate_enabled: !input start_gate_enabled
+  gate_horizon: !input gate_horizon_hours
+  warm_ahead_threshold: !input warm_ahead_threshold
+  start_quorum: !input start_quorum
+  escalation_hours: !input escalation_hours
+  gate_buffer_start: !input buffer_start_above
+  modulation_entity: !input compressor_modulation
+  buffer_entity: !input buffer_temperature
+
+trigger:
+  - platform: state
+    entity_id: !input valve_demands
+    id: demand
+  # Season: hourly, at start and at midnight. Only these fetch the forecast.
+  - platform: time_pattern
+    hours: "/1"
+    id: season
+  - platform: homeassistant
+    event: start
+    id: season
+  - platform: time
+    at: "00:00:00"
+    id: season
+  - platform: state
+    entity_id: !input hot_water_temperature
+    id: ww
+  - platform: state
+    entity_id: sensor.heating_hot_water_status_raw
+    id: ww
+  # The whole decision runs every two minutes. This also opens and closes the
+  # time windows (circulation, comfort, night, PV surplus).
+  - platform: time_pattern
+    minutes: "/2"
+    id: recheck
+  # A charge has ended. Explicit from/to: a Modbus dropout shows as
+  # unavailable -> 0 and must not count.
+  - platform: state
+    entity_id: sensor.heating_hot_water_status_raw
+    from: "1"
+    to: "0"
+    id: dhw_finished
+  # Start gate: the buffer crosses the temperature at which it is worth using.
+  - platform: template
+    value_template: >-
+      {{ gate_enabled
+         and states(buffer_entity) | float(0) >= gate_buffer_start }}
+    id: gate
+  - platform: template
+    value_template: >-
+      {{ gate_enabled
+         and states(buffer_entity) | float(0) < gate_buffer_start - 2 }}
+    id: gate
+
+condition: []
+
+action:
+  # 0) Charge ended: make up for a circulation window that fell into it.
+  - if:
+      - condition: template
+        value_template: >-
+          {{ trigger.id == 'dhw_finished'
+             and recheck_catchup_timer not in [none, '', []] }}
+    then:
+      - action: timer.start
+        target:
+          entity_id: !input recheck_catchup_timer
+        data:
+          duration: "{{ timedelta(minutes=recheck_window | int(7)) }}"
+
+  # 1) Season. Hours without a temperature are dropped, not read as 0.
+  - if:
+      - condition: template
+        value_template: "{{ trigger.id == 'season' }}"
+    then:
+      - variables:
+          fc: {}
+      - alias: Fetch hourly forecast
+        continue_on_error: true
+        service: weather.get_forecasts
+        data:
+          type: hourly
+        target:
+          entity_id: "{{ weather_entity }}"
+        response_variable: fc
+      - variables:
+          max_24h: >-
+            {% set t = fc.get(weather_entity, {}).get('forecast', [])[:24]
+                 | map(attribute='temperature') | select('is_number')
+                 | map('float') | list %}
+            {% if t | count > 0 %}{{ t | max }}{% endif %}
+          min_24h: >-
+            {% set t = fc.get(weather_entity, {}).get('forecast', [])[:24]
+                 | map(attribute='temperature') | select('is_number')
+                 | map('float') | list %}
+            {% if t | count > 0 %}{{ t | min }}{% endif %}
+      # No forecast: Shoulder, where heating and cooling are both allowed.
+      # High Summer holds with 2 K less, so one cool night does not end it.
+      # Limits that are unset or out of order: 14 / 22 / 26 °C and 15 °C at night.
+      - variables:
+          season: >-
+            {% set mx = max_24h | float(none) %}
+            {% set mn = min_24h | float(none) %}
+            {% set winter_max = states(winter_max_entity) | float(14) %}
+            {% set shoulder_max = states(shoulder_max_entity) | float(22) %}
+            {% set summer_max = states(summer_max_entity) | float(26) %}
+            {% set night_min = states(night_min_entity) | float(15) %}
+            {% if not (winter_max < shoulder_max < summer_max) %}
+              {% set winter_max, shoulder_max, summer_max, night_min = 14, 22, 26, 15 %}
+            {% endif %}
+            {% set hyst = 2 if states(season_entity) == 'High Summer' else 0 %}
+            {% if mx is none or mn is none %}Shoulder
+            {% elif mx <= winter_max %}Winter
+            {% elif mx < shoulder_max %}Shoulder
+            {% elif mx >= summer_max - hyst and mn >= night_min - hyst %}High Summer
+            {% else %}Summer
+            {% endif %}
+      - alias: Publish season
+        service: input_select.select_option
+        target:
+          entity_id: !input season_status
+        data:
+          option: "{{ season | trim }}"
+
+  # 2) Hot water: which band applies, and is a charge due?
+  #    Normal (PV surplus) > Comfort (before the schedule) > Night > Eco
+  - variables:
+      ww_top: "{{ states(ww_top_entity) | float(99) }}"
+      ww_charging: "{{ states('sensor.heating_hot_water_status_raw') | int(0) != 0 }}"
+      # Expected surplus until the end of the window, the current hour in part.
+      ww_surplus_kwh: >-
+        {% set end = today_at(surplus_end) %}
+        {% set rows = (state_attr(forecast_entity, 'forecast') or [])
+             if forecast_entity not in [none, ''] else [] %}
+        {% set ns = namespace(e=0) %}
+        {% for row in rows %}
+          {% set t0 = as_datetime(row[0]) %}
+          {% if t0 is not none %}
+            {% set a = [t0, now()] | max %}
+            {% set b = [t0 + timedelta(hours=1), end] | min %}
+            {% if b > a %}
+              {% set ns.e = ns.e + (row[1] | float(0)) * (b - a).total_seconds() / 3600 %}
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+        {{ ns.e | round(2) }}
+      ww_charge_kwh: >-
+        {{ (([ww_normal | float - ww_top, 0] | max) * kwh_per_k | float(0.13)) | round(2) }}
+      ww_surplus_ok: >-
+        {{ today_at(surplus_start) <= now() and now() < today_at(surplus_end)
+           and surplus_entity not in [none, '']
+           and is_state(surplus_entity, 'on')
+           and (soc_entity in [none, '']
+                or states(soc_entity) | float(0) >= surplus_soc_min | float(95))
+           and (forecast_entity in [none, '']
+                or ww_surplus_kwh | float(0) >= ww_charge_kwh | float(99)) }}
+      # A running charge in constant mode is never interrupted.
+      ww_normal_band: >-
+        {% set konstant_running = ww_charging
+             and states('sensor.heating_hot_water_operating_mode_raw') | int(0) == 4 %}
+        {{ konstant_running or ww_surplus_ok }}
+      ww_comfort: >-
+        {% set nxt = state_attr(comfort_entity, 'next_event')
+             if comfort_entity not in [none, ''] else none %}
+        {% set nxt = as_datetime(nxt) if nxt is not none else none %}
+        {{ not ww_normal_band and nxt is not none
+           and is_state(comfort_entity, 'off')
+           and (nxt - now()).total_seconds() <= comfort_lead | int(90) * 60 }}
+      ww_night: >-
+        {% set s = today_at(ww_night_from) %}
+        {% set e = today_at(ww_night_to) %}
+        {% set in_window = (now() >= s or now() < e) if s > e
+             else (s <= now() and now() < e) %}
+        {{ not ww_normal_band and not ww_comfort and in_window }}
+      ww_start: >-
+        {{ (ww_normal_start if ww_normal_band
+            else (ww_comfort_start if ww_comfort
+                  else ((ww_night_sp | float) - 10 if ww_night
+                        else ww_eco_start))) | float }}
+      # Due below the start point, and held until the controller reports the end.
+      ww_charge: >-
+        {{ ww_top < ww_start
+           or (states(mode_entity) in ['Hot Water', 'Auto'] and ww_charging) }}
+      # 3) Mode. Hot water beats cooling, heating beats cooling.
+      demands: "{{ valve_demands_list | map('states') | list }}"
+      recheck_active: >-
+        {% set H = recheck_window | int(7) %}
+        {% set rh = recheck_hours | int(3) %}
+        {% set window = (now().hour % rh == 0) and (now().minute < H) %}
+        {% set catchup = recheck_catchup_timer not in [none, '', []]
+              and is_state(recheck_catchup_timer, 'active') %}
+        {{ window or catchup }}
+      mode: >-
+        {% set season = states(season_entity) %}
+        {% if season in ['Winter', 'Shoulder'] %}
+          {% if 'cooling' in demands and 'heating' not in demands
+                and not ww_charge %}Cooling
+          {% else %}Auto{% endif %}
+        {% elif season == 'High Summer' %}
+          {% if ww_charge %}Hot Water
+          {% elif recheck_active %}RecheckCooling
+          {% elif 'cooling' in demands %}Cooling
+          {% else %}Standby{% endif %}
+        {% else %}
+          {% if ww_charge %}Hot Water
+          {% elif 'cooling' in demands %}Cooling
+          {% else %}Standby{% endif %}
+        {% endif %}
+  - variables:
+      mode: "{{ mode | trim }}"
+
+  # 4) Start gate for Shoulder (off by default): with warm days ahead a single
+  #    cold room does not start the heat pump. Without a forecast the start is
+  #    allowed.
+  - variables:
+      gate_allow: true
+  - alias: Shoulder start gate
+    if:
+      - condition: template
+        value_template: >-
+          {{ gate_enabled
+             and states(season_entity) == 'Shoulder'
+             and 'heating' in demands
+             and weather_entity not in [none, ''] }}
+    then:
+      - variables:
+          # Helpers in the same area are one room, helpers without an area
+          # count one by one.
+          gate_rooms: >-
+            {% set ns = namespace(rooms=[]) %}
+            {% for helper in valve_demands_list if is_state(helper, 'heating') %}
+              {% set ns.rooms = ns.rooms + [area_id(helper) or helper] %}
+            {% endfor %}
+            {{ ns.rooms | unique | list | count }}
+          gate_state_allow: >-
+            {% set running = states('sensor.heating_ufh_operating_mode_raw')
+                 | int(-1) == 1 %}
+            {% set buffer_t = states(buffer_entity) | float(-99) %}
+            {% set buffer_ok = buffer_t >=
+                 (gate_buffer_start - 2 if running else gate_buffer_start) %}
+            {% set compressor_on = modulation_entity not in [none, '']
+                 and states(modulation_entity) | int(0) > 0 %}
+            {% set heating_helpers = expand(valve_demands_list)
+                 | selectattr('state', 'equalto', 'heating') | list %}
+            {% set escalated = heating_helpers | count > 0
+                 and (now() - (heating_helpers
+                      | map(attribute='last_changed') | min))
+                     .total_seconds() >= escalation_hours * 3600 %}
+            {{ gate_rooms | int(0) >= start_quorum
+               or escalated
+               or buffer_ok
+               or (running and compressor_on) }}
+      - if:
+          - condition: template
+            value_template: "{{ not gate_state_allow }}"
+        then:
+          - variables:
+              gate_fc: {}
+          - alias: Fetch gate forecast
+            continue_on_error: true
+            service: weather.get_forecasts
+            data:
+              type: hourly
+            target:
+              entity_id: "{{ weather_entity }}"
+            response_variable: gate_fc
+          - variables:
+              gate_allow: >-
+                {% if weather_entity in gate_fc
+                      and (gate_fc[weather_entity].forecast | default([]))
+                          | count > 0 %}
+                  {% set peak = gate_fc[weather_entity]
+                       .forecast[:gate_horizon | int(72)]
+                       | map(attribute='temperature')
+                       | map('float', 0) | list | max %}
+                  {{ peak < warm_ahead_threshold }}
+                {% else %}
+                  True
+                {% endif %}
+
+  # 5) Targets. A register is written only when its readback differs, so a value
+  #    changed elsewhere is corrected and nothing is written twice.
+  - variables:
+      heating_demand: "{{ 'heating' in demands and gate_allow }}"
+      cooling_mode: "{{ mode in ['Cooling', 'RecheckCooling'] }}"
+      t1561: "{{ 5 if cooling_mode else 1 }}"
+      # Week programme only with a demand, otherwise the circuit pump stops.
+      t1478: >-
+        {{ 8 if cooling_mode
+           else (1 if (mode == 'Auto' and heating_demand) else 0) }}
+      # Constant strategy for cooling, heating curve for Auto. -1: leave as is.
+      t27510: "{{ 3 if cooling_mode else (0 if mode == 'Auto' else -1) }}"
+      ww_on: "{{ mode in ['Auto', 'Hot Water'] }}"
+      t1496: "{{ (4 if ww_normal_band else 6) if ww_on else 0 }}"
+      # Boost and release: the controller starts a charge only 10 K below its
+      # setpoint. While a charge is due it gets the boost value, at the target the
+      # setpoint falls back and the heat pump stops. Outside a charge both
+      # setpoints are held at their target, so the boost cannot stay behind.
+      ww_boosting: "{{ ww_on and ww_normal_band and ww_top < (ww_normal | float) }}"
+      t1497: "{{ (ww_boost if ww_boosting else ww_normal) | float }}"
+      ww_comfort_boosting: >-
+        {{ ww_on and ww_comfort
+           and (ww_top < (ww_comfort_start | float)
+                or (ww_charging and ww_top < (ww_eco | float))) }}
+      t1498: >-
+        {{ (ww_boost if ww_comfort_boosting
+            else (ww_night_sp if ww_night else ww_eco)) | float }}
+      r1561: "{{ states('sensor.heating_heat_pump_operating_mode_raw') | int(-1) }}"
+      r1478: "{{ states('sensor.heating_ufh_operating_mode_raw') | int(-1) }}"
+      r27510: "{{ states('sensor.heating_ufh_control_strategy_raw') | int(-1) }}"
+      r1496: "{{ states('sensor.heating_hot_water_operating_mode_raw') | int(-1) }}"
+      r1487: "{{ states('sensor.heating_ufh_manual_supply_setpoint') | float(-1) }}"
+      r1497: "{{ states('sensor.heating_hot_water_temperature_normal') | float(-1) }}"
+      r1498: "{{ states('sensor.heating_hot_water_temperature_eco') | float(-1) }}"
+
+  - if:
+      - condition: template
+        value_template: "{{ mode != states(mode_entity) }}"
+    then:
+      - action: input_select.select_option
+        target:
+          entity_id: !input mode_select
+        data:
+          option: "{{ mode }}"
+
+  # 6) Write. The order matters: setpoint before mode, and hot water parked
+  #    (1496 = 0) before cooling is forced (1561 = 5). An open hot water request
+  #    and forced cooling block each other. See docs/findings.md.
+  #    1497 and 1498 are read every 5 minutes only, so a change can be written a
+  #    few times. That does no harm.
+  - if:
+      - condition: template
+        value_template: "{{ (t1497 | float) != r1497 }}"
+    then:
+      - action: modbus.write_register
+        data:
+          hub: "Hoval Gateway"
+          slave: 1
+          address: 1497
+          value: "{{ (t1497 | float * 10) | int }}"
+  - if:
+      - condition: template
+        value_template: "{{ (t1498 | float) != r1498 }}"
+    then:
+      - action: modbus.write_register
+        data:
+          hub: "Hoval Gateway"
+          slave: 1
+          address: 1498
+          value: "{{ t1498 | int }}"
+  - if:
+      - condition: template
+        value_template: "{{ cooling_mode and (cooling_sp | float) != r1487 }}"
+    then:
+      - action: modbus.write_register
+        data:
+          hub: "Hoval Gateway"
+          slave: 1
+          address: 1487
+          value: "{{ (cooling_sp | float * 10) | int }}"
+  - if:
+      - condition: template
+        value_template: "{{ (t1496 | int) != r1496 }}"
+    then:
+      - action: modbus.write_register
+        data:
+          hub: "Hoval Gateway"
+          slave: 1
+          address: 1496
+          value: "{{ t1496 | int }}"
+  - if:
+      - condition: template
+        value_template: "{{ (t27510 | int) >= 0 and (t27510 | int) != r27510 }}"
+    then:
+      - action: modbus.write_register
+        data:
+          hub: "Hoval Gateway"
+          slave: 1
+          address: 27510
+          value: "{{ t27510 | int }}"
+  - if:
+      - condition: template
+        value_template: "{{ (t1561 | int) != r1561 }}"
+    then:
+      - action: modbus.write_register
+        data:
+          hub: "Hoval Gateway"
+          slave: 1
+          address: 1561
+          value: "{{ t1561 | int }}"
+  - if:
+      - condition: template
+        value_template: "{{ (t1478 | int) != r1478 }}"
+    then:
+      - action: modbus.write_register
+        data:
+          hub: "Hoval Gateway"
+          slave: 1
+          address: 1478
+          value: "{{ t1478 | int }}"
+
+mode: queued

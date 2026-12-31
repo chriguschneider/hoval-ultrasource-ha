@@ -1,0 +1,51 @@
+# Electricity the heat pump uses for hot water.
+#
+# The heat pump has one electricity counter for heating and hot water together.
+# This package integrates the electrical power while the status is 4 (hot water).
+#
+# Not included: the heating element, which has no working register on this
+# plant, and the brine and circulation pumps.
+#
+# The template checks the unit of the power sensor, so it stays right when the
+# sensor is shown in W instead of kW.
+
+template:
+  - sensor:
+      - name: "Heating Hot Water Electrical Power"
+        unique_id: heating_hot_water_electrical_power
+        unit_of_measurement: "kW"
+        device_class: power
+        state_class: measurement
+        icon: mdi:water-boiler
+        availability: >-
+          {{ has_value('sensor.heating_heat_pump_current_electrical_power')
+             and has_value('sensor.heating_heat_pump_status_raw') }}
+        state: >-
+          {% if states('sensor.heating_heat_pump_status_raw') | int(-1) == 4 %}
+            {% set p = states('sensor.heating_heat_pump_current_electrical_power') | float(0) %}
+            {% set u = state_attr('sensor.heating_heat_pump_current_electrical_power',
+                                  'unit_of_measurement') %}
+            {{ ((p / 1000) if u in ['W', 'watt'] else p) | round(4) }}
+          {% else %}
+            0
+          {% endif %}
+
+sensor:
+  - platform: integration
+    source: sensor.heating_hot_water_electrical_power
+    name: "Heating Hot Water Electrical Energy"
+    unique_id: heating_hot_water_electrical_energy
+    unit_time: h
+    round: 3
+    method: left
+
+utility_meter:
+  heating_hot_water_energy_today:
+    source: sensor.heating_hot_water_electrical_energy
+    name: "Heating Hot Water Energy Today"
+    cycle: daily
+
+  heating_hot_water_energy_this_month:
+    source: sensor.heating_hot_water_electrical_energy
+    name: "Heating Hot Water Energy This Month"
+    cycle: monthly

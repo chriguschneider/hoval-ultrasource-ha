@@ -1,0 +1,24 @@
+# One demand helper per valve: what the room wants (off / heating / cooling).
+# Written by the room's instance of the blueprint heating_demand.yaml, read by
+# the supply blueprint.
+#
+# Example with two rooms, copy one block per valve. "off" stays first so that a
+# new helper starts with off. A room with several valves gets one helper per
+# valve; put them into the same area so that they count as one room.
+
+input_select:
+  living_room_heating_valve_demand_status:
+    name: Living Room Heating Valve Demand Status
+    icon: mdi:heating-coil
+    options:
+      - "off"
+      - heating
+      - cooling
+
+  bath_heating_valve_demand_status:
+    name: Bath Heating Valve Demand Status
+    icon: mdi:heating-coil
+    options:
+      - "off"
+      - heating
+      - cooling

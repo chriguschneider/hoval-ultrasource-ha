@@ -1,0 +1,65 @@
+# Season of the house, derived once for all rooms by the supply blueprint from
+# the highest temperature in the 24 h forecast (hourly, at start, at midnight).
+#
+#   Winter        peak <= Winter max             heating only
+#   Shoulder      peak <  Shoulder max           heating and cooling
+#   Summer        everything above               cooling only
+#   High Summer   peak >= Summer max and the     cooling plus circulation windows
+#                 night stays above the night minimum
+#
+# Keep Winter max < Shoulder max < Summer max, otherwise the blueprint uses the
+# values of the reference plant (14 / 22 / 26 °C, night 15 °C).
+
+input_select:
+
+  heating_season:
+    name: "Heating Season"
+    icon: mdi:sun-snowflake-variant
+    options:
+      - "Winter"
+      - "Shoulder"
+      - "Summer"
+      - "High Summer"
+
+# No "initial:" on purpose: it would undo a changed value at every restart.
+# After the first start all four sit at their minimum. Set them once; the
+# reference plant uses 14 / 22 / 26 °C and 15 °C for the night.
+input_number:
+
+  heating_season_winter_max:
+    name: "Max Temperature Winter"
+    icon: mdi:snowflake-thermometer
+    min: 5
+    max: 35
+    step: 0.5
+    unit_of_measurement: "°C"
+    mode: slider
+
+  heating_season_shoulder_max:
+    name: "Max Temperature Shoulder"
+    icon: mdi:sun-snowflake-variant
+    min: 5
+    max: 35
+    step: 0.5
+    unit_of_measurement: "°C"
+    mode: slider
+
+  heating_season_summer_max:
+    name: "Max Temperature Summer"
+    icon: mdi:sun-thermometer
+    min: 5
+    max: 35
+    step: 0.5
+    unit_of_measurement: "°C"
+    mode: slider
+
+  # High Summer also needs a warm night. A hot day followed by a cool night
+  # empties the floor by itself. See docs/control.md.
+  heating_season_high_summer_night_min:
+    name: "Min Night Temperature High Summer"
+    icon: mdi:weather-night
+    min: 5
+    max: 25
+    step: 0.5
+    unit_of_measurement: "°C"
+    mode: slider

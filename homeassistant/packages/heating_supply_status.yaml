@@ -1,0 +1,52 @@
+# What the plant delivers right now: Off, Heating, Cooling or RecheckCooling.
+#
+# Every room compares its own demand with this sensor and opens its valve only
+# when both match. First match wins:
+#   1. Cooling: heat pump status (1539) is 9, or the mode is a cooling mode. The
+#      status switches between 9 and 0 with the pump, the mode bridges the pauses.
+#   2. Off: mode Standby or Hot Water, no heat reaches the floor.
+#   3. Heating: circuit status (1501) is 1, 2, 3 or 8.
+#   4. Off.
+#
+# Circuit status 23 is left out on purpose. It belongs to the constant strategy
+# (27510 = 3), which runs to a fixed flow temperature instead of the heating curve.
+# Registers 18764 and 18766 are no use here: their idle values vary.
+
+template:
+  - sensor:
+      - name: Heating Supply Status
+        unique_id: heating_supply_status
+        state: >
+          {% set cooling = states('sensor.heating_heat_pump_status_raw') | int(-1) == 9 %}
+          {% set mode = states('input_select.heating_supply_mode') %}
+          {% set heating = states('sensor.heating_ufh_status_raw') | int(-1) in [1, 2, 3, 8] %}
+          {% if cooling or mode in ['Cooling', 'RecheckCooling'] %}
+            {% if mode == 'RecheckCooling' %}
+              RecheckCooling
+            {% else %}
+              Cooling
+            {% endif %}
+          {% elif mode in ['Standby', 'Hot Water'] %}
+            Off
+          {% elif heating %}
+            Heating
+          {% else %}
+            Off
+          {% endif %}
+        icon: >
+          {% set cooling = states('sensor.heating_heat_pump_status_raw') | int(-1) == 9 %}
+          {% set mode = states('input_select.heating_supply_mode') %}
+          {% set heating = states('sensor.heating_ufh_status_raw') | int(-1) in [1, 2, 3, 8] %}
+          {% if cooling or mode in ['Cooling', 'RecheckCooling'] %}
+            {% if mode == 'RecheckCooling' %}
+              mdi:snowflake-check
+            {% else %}
+              mdi:snowflake
+            {% endif %}
+          {% elif mode in ['Standby', 'Hot Water'] %}
+            mdi:power-off
+          {% elif heating %}
+            mdi:fire
+          {% else %}
+            mdi:power-off
+          {% endif %}

@@ -1,0 +1,55 @@
+# Optional: PV surplus for hot water. Without it the tank is charged to the eco
+# setpoint only.
+#
+# Replace the three names with yours:
+#   sensor.pv_power           PV production, W
+#   sensor.house_load_power   house load, W
+#   sensor.pv_forecast_today  a forecast sensor with a "watts" attribute
+#                             ({"2026-06-01T12:00:00+02:00": 4200, ...}), as the
+#                             Forecast.Solar integration provides it
+#
+# The reference house runs a finer version of the first sensor (four roof areas
+# against an hourly load profile). The "forecast" format is the same.
+
+template:
+  - sensor:
+      - name: "Solar Surplus Power"
+        unique_id: solar_surplus_power
+        unit_of_measurement: "kW"
+        device_class: power
+        state_class: measurement
+        availability: >-
+          {{ has_value('sensor.pv_power') and has_value('sensor.house_load_power') }}
+        state: >-
+          {{ ([states('sensor.pv_power') | float(0)
+               - states('sensor.house_load_power') | float(0), 0] | max / 1000) | round(3) }}
+        attributes:
+          # Hourly rows [start, kW]: forecast minus the assumed load below.
+          forecast: >-
+            {% set load_w = 600 %}
+            {% set watts = state_attr('sensor.pv_forecast_today', 'watts') or {} %}
+            {% set ns = namespace(sums={}, counts={}, rows=[]) %}
+            {% for ts, w in watts.items() %}
+              {% set hour = as_local(as_datetime(ts)).replace(minute=0, second=0, microsecond=0).isoformat() %}
+              {% set ns.sums = dict(ns.sums, **{hour: ns.sums.get(hour, 0) + w | float(0)}) %}
+              {% set ns.counts = dict(ns.counts, **{hour: ns.counts.get(hour, 0) + 1}) %}
+            {% endfor %}
+            {% for hour in ns.sums | sort %}
+              {% set kw = (ns.sums[hour] / ns.counts[hour] - load_w) / 1000 %}
+              {% set ns.rows = ns.rows + [[hour, [kw, 0] | max | round(3)]] %}
+            {% endfor %}
+            {{ ns.rows }}
+
+  # Surplus of at least 1.5 kW, the draw of the heat pump while it charges hot
+  # water. The delays keep a cloud or a kettle from starting the compressor.
+  - binary_sensor:
+      - name: "Heating Hot Water PV Surplus"
+        unique_id: heating_hot_water_pv_surplus
+        icon: mdi:solar-power
+        availability: "{{ has_value('sensor.solar_surplus_power') }}"
+        state: >-
+          {{ states('sensor.solar_surplus_power') | float(0) >= 1.5 }}
+        delay_on:
+          minutes: 10
+        delay_off:
+          minutes: 5
